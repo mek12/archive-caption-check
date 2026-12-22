@@ -1,0 +1,7 @@
+torch==2.5.1
+torchvision==0.20.1
+transformers==4.57.1
+sentencepiece==0.2.0
+protobuf==5.29.3
+numpy==1.26.4
+pillow==11.0.0

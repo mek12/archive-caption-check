@@ -1,0 +1,149 @@
+{
+ "split": "test",
+ "results": {
+  "standard": {
+   "setting": null,
+   "dev_objective": 74.41,
+   "auc_all": [
+    86.07,
+    0.08
+   ],
+   "auc_clean": [
+    90.17,
+    0.12
+   ],
+   "auc_mislabeled1": [
+    67.19,
+    1.53
+   ],
+   "false_support_mislabeled1": [
+    30.1,
+    1.97
+   ],
+   "auc_mislabeled3": [
+    58.44,
+    2.38
+   ],
+   "false_support_mislabeled3": [
+    37.04,
+    2.2
+   ],
+   "auc_wrong_caption": [
+    69.74,
+    1.72
+   ],
+   "false_support_wrong_caption": [
+    28.06,
+    2.17
+   ]
+  },
+  "standard + rerank": {
+   "setting": 2,
+   "dev_objective": 76.03,
+   "auc_all": [
+    81.73,
+    0.21
+   ],
+   "auc_clean": [
+    85.4,
+    0.36
+   ],
+   "auc_mislabeled1": [
+    74.12,
+    0.64
+   ],
+   "false_support_mislabeled1": [
+    25.82,
+    2.66
+   ],
+   "auc_mislabeled3": [
+    68.62,
+    1.24
+   ],
+   "false_support_mislabeled3": [
+    31.4,
+    2.52
+   ],
+   "auc_wrong_caption": [
+    82.15,
+    0.16
+   ],
+   "false_support_wrong_caption": [
+    15.32,
+    3.24
+   ]
+  },
+  "standard + consistency filter": {
+   "setting": 0.14863988757133484,
+   "dev_objective": 78.63,
+   "auc_all": [
+    84.32,
+    0.13
+   ],
+   "auc_clean": [
+    88.2,
+    0.11
+   ],
+   "auc_mislabeled1": [
+    76.24,
+    0.83
+   ],
+   "false_support_mislabeled1": [
+    21.18,
+    1.93
+   ],
+   "auc_mislabeled3": [
+    69.16,
+    1.6
+   ],
+   "false_support_mislabeled3": [
+    27.62,
+    2.24
+   ],
+   "auc_wrong_caption": [
+    85.51,
+    0.32
+   ],
+   "false_support_wrong_caption": [
+    8.82,
+    1.52
+   ]
+  },
+  "robust": {
+   "setting": null,
+   "dev_objective": 83.6,
+   "auc_all": [
+    85.29,
+    0.22
+   ],
+   "auc_clean": [
+    89.06,
+    0.23
+   ],
+   "auc_mislabeled1": [
+    85.56,
+    0.27
+   ],
+   "false_support_mislabeled1": [
+    8.56,
+    1.91
+   ],
+   "auc_mislabeled3": [
+    82.4,
+    0.62
+   ],
+   "false_support_mislabeled3": [
+    11.7,
+    2.44
+   ],
+   "auc_wrong_caption": [
+    86.49,
+    0.23
+   ],
+   "false_support_wrong_caption": [
+    7.55,
+    1.73
+   ]
+  }
+ }
+}

@@ -1,0 +1,8 @@
+\subsection{Would filtering be enough?}\label{sec:filter}
+Removing suspicious records at inference time is an obvious alternative to training, and close to what \cite{yan} propose for whole captions. I applied two filters to the standard model. \emph{Re-ranking} keeps only the archive records whose captions best match the query photo. The \emph{consistency filter} drops records whose own photo and caption match poorly; the chosen setting rejects the weaker half of the archive. These are my simplified versions, not a reproduction of \cite{yan}.
+\begin{table}[H]\centering\small\caption{Filtering at inference time instead of training (AUC, test).}\label{tab:filter}\resizebox{\linewidth}{!}{\input{generated/filter.tex}}\end{table}
+Both filters help against wrong records, but training helps more (Table~\ref{tab:filter}). With one wrong record the better filter reaches \nFiltBad{}, against \nRobBad{} for the robust model, and it calls \nFiltFs{}\% of the false names supported, against \nRobFs{}\%. The filter also costs more on the clean archive, because it removes correct records as well.
+
+The difference depends on the error. A likely reason is that a wrong caption describes another scene, so it fits its photo poorly and the filter finds it: \nFiltCap{} against \nRobCap{}, a small gap. A record in which only the name is wrong still describes its photo well, so the filter often misses it. Training is therefore mainly useful for this second, less visible kind of error.
+
+Two limits apply. I tested four settings per filter, and re-ranking chose the strictest one (two records), so a finer search might improve it. I also did not combine filtering with robust training.

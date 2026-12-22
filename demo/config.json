@@ -1,0 +1,25 @@
+{
+ "models": {
+  "robust": {
+   "threshold": 0.6976,
+   "checkpoints": [
+    "robust_s0.pt",
+    "robust_s1.pt",
+    "robust_s2.pt",
+    "robust_s3.pt",
+    "robust_s4.pt"
+   ]
+  },
+  "standard": {
+   "threshold": 0.7188,
+   "checkpoints": [
+    "standard_s0.pt",
+    "standard_s1.pt",
+    "standard_s2.pt",
+    "standard_s3.pt",
+    "standard_s4.pt"
+   ]
+  }
+ },
+ "coverage": 0.6
+}

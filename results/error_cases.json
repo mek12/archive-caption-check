@@ -1,0 +1,551 @@
+{
+ "split": "test",
+ "threshold": 0.6973611116409302,
+ "decided_pct": 48.87,
+ "accuracy_decided": 89.13,
+ "accuracy_all": 76.83,
+ "wrong_total": 1606,
+ "wrong_false_support": 555,
+ "random_errors": [
+  {
+   "image": "DGM4/origin/guardian/0338/084.jpg",
+   "entity": "Rhode Island",
+   "true_entity": "Rhode Island",
+   "type": "LOC",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.751
+  },
+  {
+   "image": "DGM4/origin/usa_today/0210/407.jpg",
+   "entity": "Rosalynn",
+   "true_entity": "Rosalynn",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.749
+  },
+  {
+   "image": "DGM4/origin/guardian/0470/556.jpg",
+   "entity": "Croatia",
+   "true_entity": "Slovenia",
+   "type": "LOC",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.762
+  },
+  {
+   "image": "DGM4/origin/guardian/0034/022.jpg",
+   "entity": "Alex Salmond",
+   "true_entity": "Nigel Farage",
+   "type": "PER",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.765
+  },
+  {
+   "image": "DGM4/origin/guardian/0117/892.jpg",
+   "entity": "Bronwyn Bishop",
+   "true_entity": "Bronwyn Bishop",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.823
+  },
+  {
+   "image": "DGM4/origin/guardian/0404/781.jpg",
+   "entity": "Morgan Schneiderlin",
+   "true_entity": "Morgan Schneiderlin",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.864
+  },
+  {
+   "image": "DGM4/origin/usa_today/0517/341.jpg",
+   "entity": "Kathryn",
+   "true_entity": "Kathryn",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.703
+  },
+  {
+   "image": "DGM4/origin/guardian/0774/408.jpg",
+   "entity": "Germany",
+   "true_entity": "Brussels",
+   "type": "LOC",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.961
+  },
+  {
+   "image": "DGM4/origin/guardian/0518/574.jpg",
+   "entity": "Berlin",
+   "true_entity": "Australia",
+   "type": "LOC",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.706
+  },
+  {
+   "image": "DGM4/origin/guardian/0278/908.jpg",
+   "entity": "Fraser Reynolds",
+   "true_entity": "Fraser Reynolds",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.699
+  },
+  {
+   "image": "DGM4/origin/guardian/0334/030.jpg",
+   "entity": "Pretoria South Africa",
+   "true_entity": "Pretoria South Africa",
+   "type": "LOC",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.798
+  },
+  {
+   "image": "DGM4/origin/bbc/0156/832.jpg",
+   "entity": "Haider alAbadi",
+   "true_entity": "Haider alAbadi",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.724
+  },
+  {
+   "image": "DGM4/origin/usa_today/0425/802.jpg",
+   "entity": "Thomas",
+   "true_entity": "Thomas",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.832
+  },
+  {
+   "image": "DGM4/origin/guardian/0178/741.jpg",
+   "entity": "Kingsley",
+   "true_entity": "Kingsley",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.742
+  },
+  {
+   "image": "DGM4/origin/bbc/0251/602.jpg",
+   "entity": "Jerusalem",
+   "true_entity": "Jerusalem",
+   "type": "LOC",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.752
+  },
+  {
+   "image": "DGM4/origin/guardian/0178/024.jpg",
+   "entity": "David Cameron",
+   "true_entity": "Ed Balls",
+   "type": "PER",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.792
+  },
+  {
+   "image": "DGM4/origin/guardian/0568/325.jpg",
+   "entity": "Nicolas Sarkozy",
+   "true_entity": "Nicolas Sarkozy",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.804
+  },
+  {
+   "image": "DGM4/origin/guardian/0585/708.jpg",
+   "entity": "Nick Clegg",
+   "true_entity": "Nick Clegg",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.71
+  },
+  {
+   "image": "DGM4/origin/bbc/0284/281.jpg",
+   "entity": "Taylor Swift",
+   "true_entity": "Kylie Minogue",
+   "type": "PER",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.945
+  },
+  {
+   "image": "DGM4/origin/bbc/0069/151.jpg",
+   "entity": "David Miliband",
+   "true_entity": "Jim McMahon",
+   "type": "PER",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.87
+  },
+  {
+   "image": "DGM4/origin/usa_today/0716/829.jpg",
+   "entity": "Andersen",
+   "true_entity": "Andersen",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.776
+  },
+  {
+   "image": "DGM4/origin/guardian/0584/623.jpg",
+   "entity": "Angela Merkel",
+   "true_entity": "Angela Merkel",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.722
+  },
+  {
+   "image": "DGM4/origin/guardian/0561/684.jpg",
+   "entity": "Marseille",
+   "true_entity": "Marseille",
+   "type": "LOC",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.698
+  },
+  {
+   "image": "DGM4/origin/washington_post/0509/274.jpg",
+   "entity": "Linda Hamilton",
+   "true_entity": "Cindy Crawford",
+   "type": "PER",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.862
+  },
+  {
+   "image": "DGM4/origin/guardian/0059/698.jpg",
+   "entity": "Joe Hockey",
+   "true_entity": "Bill Shorten",
+   "type": "PER",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.813
+  },
+  {
+   "image": "DGM4/origin/guardian/0831/214.jpg",
+   "entity": "Tommy Sheridan",
+   "true_entity": "Tommy Sheridan",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.789
+  },
+  {
+   "image": "DGM4/origin/guardian/0114/455.jpg",
+   "entity": "Neil Hamilton",
+   "true_entity": "Neil Hamilton",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.888
+  },
+  {
+   "image": "DGM4/origin/guardian/0600/012.jpg",
+   "entity": "Gary Barlow",
+   "true_entity": "Gary Barlow",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.854
+  },
+  {
+   "image": "DGM4/origin/guardian/0359/683.jpg",
+   "entity": "India",
+   "true_entity": "Britain",
+   "type": "LOC",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.939
+  },
+  {
+   "image": "DGM4/origin/washington_post/0599/620.jpg",
+   "entity": "Bowie",
+   "true_entity": "Bowie",
+   "type": "LOC",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.926
+  },
+  {
+   "image": "DGM4/origin/guardian/0838/545.jpg",
+   "entity": "Annastacia Palaszczuk",
+   "true_entity": "Annastacia Palaszczuk",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.712
+  },
+  {
+   "image": "DGM4/origin/guardian/0409/938.jpg",
+   "entity": "Tony Abbott",
+   "true_entity": "David Cameron",
+   "type": "PER",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.729
+  },
+  {
+   "image": "DGM4/origin/guardian/0841/062.jpg",
+   "entity": "Guardiola",
+   "true_entity": "Guardiola",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.936
+  },
+  {
+   "image": "DGM4/origin/bbc/0064/369.jpg",
+   "entity": "David Cameron",
+   "true_entity": "David Cameron",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.821
+  },
+  {
+   "image": "DGM4/origin/washington_post/0585/771.jpg",
+   "entity": "Hayley",
+   "true_entity": "Hayley",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.733
+  },
+  {
+   "image": "DGM4/origin/guardian/0513/162.jpg",
+   "entity": "Winona",
+   "true_entity": "Winona",
+   "type": "LOC",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.845
+  },
+  {
+   "image": "DGM4/origin/bbc/0319/304.jpg",
+   "entity": "Bernadette Chirac",
+   "true_entity": "Charlene Wittstock",
+   "type": "PER",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.713
+  },
+  {
+   "image": "DGM4/origin/bbc/0468/615.jpg",
+   "entity": "Mitt Romney",
+   "true_entity": "Mitt Romney",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.961
+  },
+  {
+   "image": "DGM4/origin/guardian/0159/894.jpg",
+   "entity": "David Cameron",
+   "true_entity": "David Cameron",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.94
+  },
+  {
+   "image": "DGM4/origin/bbc/0180/865.jpg",
+   "entity": "Nigel Farage",
+   "true_entity": "Alex Salmond",
+   "type": "PER",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.754
+  },
+  {
+   "image": "DGM4/origin/usa_today/0116/975.jpg",
+   "entity": "Johnson",
+   "true_entity": "Johnson",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.756
+  },
+  {
+   "image": "DGM4/origin/bbc/0432/016.jpg",
+   "entity": "Rousseff",
+   "true_entity": "Rousseff",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.807
+  },
+  {
+   "image": "DGM4/origin/guardian/0146/119.jpg",
+   "entity": "Andre VillasBoas",
+   "true_entity": "Andre VillasBoas",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.721
+  },
+  {
+   "image": "DGM4/origin/washington_post/0330/629.jpg",
+   "entity": "Kim Jongun",
+   "true_entity": "Park Geunhye",
+   "type": "PER",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.948
+  },
+  {
+   "image": "DGM4/origin/bbc/0054/360.jpg",
+   "entity": "Theresa May",
+   "true_entity": "Theresa May",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.923
+  },
+  {
+   "image": "DGM4/origin/bbc/0424/896.jpg",
+   "entity": "Dickens",
+   "true_entity": "Dickens",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.705
+  },
+  {
+   "image": "DGM4/origin/bbc/0247/812.jpg",
+   "entity": "Tony Abbott",
+   "true_entity": "David Cameron",
+   "type": "PER",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.882
+  },
+  {
+   "image": "DGM4/origin/washington_post/0115/416.jpg",
+   "entity": "Obama",
+   "true_entity": "Obama",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.806
+  },
+  {
+   "image": "DGM4/origin/usa_today/0458/679.jpg",
+   "entity": "Theresa May",
+   "true_entity": "Theresa May",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.916
+  },
+  {
+   "image": "DGM4/origin/guardian/0172/318.jpg",
+   "entity": "White House",
+   "true_entity": "Capitol Hill",
+   "type": "LOC",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.851
+  },
+  {
+   "image": "DGM4/origin/guardian/0360/504.jpg",
+   "entity": "Kate Hudson",
+   "true_entity": "Maggie Gyllenhaal",
+   "type": "PER",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.884
+  },
+  {
+   "image": "DGM4/origin/bbc/0069/691.jpg",
+   "entity": "Guantanamo Bay",
+   "true_entity": "Guantanamo Bay",
+   "type": "LOC",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.822
+  },
+  {
+   "image": "DGM4/origin/bbc/0019/387.jpg",
+   "entity": "Jay Nixon",
+   "true_entity": "Jay Nixon",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.743
+  },
+  {
+   "image": "DGM4/origin/guardian/0552/194.jpg",
+   "entity": "Dwyane Wade",
+   "true_entity": "Manti Te",
+   "type": "PER",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.95
+  },
+  {
+   "image": "DGM4/origin/bbc/0400/940.jpg",
+   "entity": "Depardieu",
+   "true_entity": "Depardieu",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.808
+  },
+  {
+   "image": "DGM4/origin/bbc/0182/223.jpg",
+   "entity": "Garner",
+   "true_entity": "Garner",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.74
+  },
+  {
+   "image": "DGM4/origin/guardian/0603/671.jpg",
+   "entity": "Klein",
+   "true_entity": "Klein",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.705
+  },
+  {
+   "image": "DGM4/origin/washington_post/0228/737.jpg",
+   "entity": "Reid",
+   "true_entity": "Reid",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.741
+  },
+  {
+   "image": "DGM4/origin/guardian/0241/587.jpg",
+   "entity": "Sam Allardyce",
+   "true_entity": "Sam Allardyce",
+   "type": "PER",
+   "label": "supported",
+   "predicted": "conflict",
+   "confidence": 0.932
+  },
+  {
+   "image": "DGM4/origin/guardian/0035/284.jpg",
+   "entity": "Florida",
+   "true_entity": "Britain",
+   "type": "LOC",
+   "label": "conflict",
+   "predicted": "supported",
+   "confidence": 0.711
+  }
+ ]
+}

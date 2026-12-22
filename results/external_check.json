@@ -1,0 +1,330 @@
+{
+ "large_archive_53077": [
+  {
+   "photo": "1a259df58d1b",
+   "name": "Dmitry Medvedev",
+   "truth": "supported",
+   "robust": "supported",
+   "robust_confidence": 0.713,
+   "standard": "cannot_verify",
+   "records": 8
+  },
+  {
+   "photo": "1a259df58d1b",
+   "name": "Mike Pence",
+   "truth": "conflict",
+   "robust": "conflict",
+   "robust_confidence": 0.952,
+   "standard": "conflict",
+   "records": 8
+  },
+  {
+   "photo": "a5feb4477507",
+   "name": "Dmitry Medvedev",
+   "truth": "supported",
+   "robust": "conflict",
+   "robust_confidence": 0.739,
+   "standard": "conflict",
+   "records": 8
+  },
+  {
+   "photo": "a5feb4477507",
+   "name": "Jim Mattis",
+   "truth": "conflict",
+   "robust": "cannot_verify",
+   "robust_confidence": 0.749,
+   "standard": "cannot_verify",
+   "records": 0
+  },
+  {
+   "photo": "d8da0e850e50",
+   "name": "Jim Mattis",
+   "truth": "supported",
+   "robust": "cannot_verify",
+   "robust_confidence": 0.816,
+   "standard": "cannot_verify",
+   "records": 0
+  },
+  {
+   "photo": "d8da0e850e50",
+   "name": "Dmitry Medvedev",
+   "truth": "conflict",
+   "robust": "cannot_verify",
+   "robust_confidence": 0.638,
+   "standard": "conflict",
+   "records": 8
+  },
+  {
+   "photo": "c5f9a9136683",
+   "name": "Jim Mattis",
+   "truth": "supported",
+   "robust": "cannot_verify",
+   "robust_confidence": 0.941,
+   "standard": "cannot_verify",
+   "records": 0
+  },
+  {
+   "photo": "c5f9a9136683",
+   "name": "Mike Pence",
+   "truth": "conflict",
+   "robust": "supported",
+   "robust_confidence": 0.8,
+   "standard": "cannot_verify",
+   "records": 8
+  },
+  {
+   "photo": "397dd6f56662",
+   "name": "Bronisław Komorowski",
+   "truth": "supported",
+   "robust": "cannot_verify",
+   "robust_confidence": 0.628,
+   "standard": "cannot_verify",
+   "records": 0
+  },
+  {
+   "photo": "397dd6f56662",
+   "name": "Dmitry Medvedev",
+   "truth": "conflict",
+   "robust": "cannot_verify",
+   "robust_confidence": 0.639,
+   "standard": "cannot_verify",
+   "records": 8
+  },
+  {
+   "photo": "cf508cf21ad8",
+   "name": "Bronisław Komorowski",
+   "truth": "supported",
+   "robust": "cannot_verify",
+   "robust_confidence": 0.827,
+   "standard": "cannot_verify",
+   "records": 0
+  },
+  {
+   "photo": "cf508cf21ad8",
+   "name": "Jim Mattis",
+   "truth": "conflict",
+   "robust": "cannot_verify",
+   "robust_confidence": 0.864,
+   "standard": "cannot_verify",
+   "records": 0
+  },
+  {
+   "photo": "8cc9d7ffa360",
+   "name": "Mike Pence",
+   "truth": "supported",
+   "robust": "cannot_verify",
+   "robust_confidence": 0.562,
+   "standard": "cannot_verify",
+   "records": 8
+  },
+  {
+   "photo": "8cc9d7ffa360",
+   "name": "Dmitry Medvedev",
+   "truth": "conflict",
+   "robust": "conflict",
+   "robust_confidence": 0.951,
+   "standard": "conflict",
+   "records": 8
+  },
+  {
+   "photo": "71749ea587b9",
+   "name": "Mike Pence",
+   "truth": "supported",
+   "robust": "supported",
+   "robust_confidence": 0.95,
+   "standard": "supported",
+   "records": 8
+  },
+  {
+   "photo": "71749ea587b9",
+   "name": "Dmitry Medvedev",
+   "truth": "conflict",
+   "robust": "conflict",
+   "robust_confidence": 0.977,
+   "standard": "conflict",
+   "records": 8
+  },
+  {
+   "photo": "c8a6024135e6",
+   "name": "Ilham Aliyev",
+   "truth": "supported",
+   "robust": "supported",
+   "robust_confidence": 0.911,
+   "standard": "supported",
+   "records": 6
+  },
+  {
+   "photo": "c8a6024135e6",
+   "name": "Jim Mattis",
+   "truth": "conflict",
+   "robust": "cannot_verify",
+   "robust_confidence": 0.745,
+   "standard": "cannot_verify",
+   "records": 0
+  }
+ ],
+ "mini_archive_52": [
+  {
+   "photo": "1a259df58d1b",
+   "name": "Dmitry Medvedev",
+   "truth": "supported",
+   "robust": "supported",
+   "robust_confidence": 0.979,
+   "standard": "supported",
+   "records": 6
+  },
+  {
+   "photo": "1a259df58d1b",
+   "name": "Mike Pence",
+   "truth": "conflict",
+   "robust": "conflict",
+   "robust_confidence": 0.934,
+   "standard": "conflict",
+   "records": 4
+  },
+  {
+   "photo": "a5feb4477507",
+   "name": "Dmitry Medvedev",
+   "truth": "supported",
+   "robust": "supported",
+   "robust_confidence": 0.965,
+   "standard": "supported",
+   "records": 6
+  },
+  {
+   "photo": "a5feb4477507",
+   "name": "Jim Mattis",
+   "truth": "conflict",
+   "robust": "conflict",
+   "robust_confidence": 0.807,
+   "standard": "cannot_verify",
+   "records": 4
+  },
+  {
+   "photo": "d8da0e850e50",
+   "name": "Jim Mattis",
+   "truth": "supported",
+   "robust": "supported",
+   "robust_confidence": 0.918,
+   "standard": "supported",
+   "records": 3
+  },
+  {
+   "photo": "d8da0e850e50",
+   "name": "Dmitry Medvedev",
+   "truth": "conflict",
+   "robust": "supported",
+   "robust_confidence": 0.954,
+   "standard": "supported",
+   "records": 7
+  },
+  {
+   "photo": "c5f9a9136683",
+   "name": "Jim Mattis",
+   "truth": "supported",
+   "robust": "supported",
+   "robust_confidence": 0.97,
+   "standard": "supported",
+   "records": 3
+  },
+  {
+   "photo": "c5f9a9136683",
+   "name": "Mike Pence",
+   "truth": "conflict",
+   "robust": "supported",
+   "robust_confidence": 0.915,
+   "standard": "supported",
+   "records": 4
+  },
+  {
+   "photo": "397dd6f56662",
+   "name": "Bronisław Komorowski",
+   "truth": "supported",
+   "robust": "supported",
+   "robust_confidence": 0.749,
+   "standard": "supported",
+   "records": 2
+  },
+  {
+   "photo": "397dd6f56662",
+   "name": "Dmitry Medvedev",
+   "truth": "conflict",
+   "robust": "supported",
+   "robust_confidence": 0.92,
+   "standard": "supported",
+   "records": 7
+  },
+  {
+   "photo": "cf508cf21ad8",
+   "name": "Bronisław Komorowski",
+   "truth": "supported",
+   "robust": "supported",
+   "robust_confidence": 0.971,
+   "standard": "supported",
+   "records": 2
+  },
+  {
+   "photo": "cf508cf21ad8",
+   "name": "Jim Mattis",
+   "truth": "conflict",
+   "robust": "supported",
+   "robust_confidence": 0.879,
+   "standard": "supported",
+   "records": 4
+  },
+  {
+   "photo": "8cc9d7ffa360",
+   "name": "Mike Pence",
+   "truth": "supported",
+   "robust": "supported",
+   "robust_confidence": 0.839,
+   "standard": "supported",
+   "records": 3
+  },
+  {
+   "photo": "8cc9d7ffa360",
+   "name": "Dmitry Medvedev",
+   "truth": "conflict",
+   "robust": "cannot_verify",
+   "robust_confidence": 0.676,
+   "standard": "cannot_verify",
+   "records": 7
+  },
+  {
+   "photo": "71749ea587b9",
+   "name": "Mike Pence",
+   "truth": "supported",
+   "robust": "supported",
+   "robust_confidence": 0.976,
+   "standard": "supported",
+   "records": 3
+  },
+  {
+   "photo": "71749ea587b9",
+   "name": "Dmitry Medvedev",
+   "truth": "conflict",
+   "robust": "conflict",
+   "robust_confidence": 0.953,
+   "standard": "conflict",
+   "records": 7
+  },
+  {
+   "photo": "c8a6024135e6",
+   "name": "Ilham Aliyev",
+   "truth": "supported",
+   "robust": "supported",
+   "robust_confidence": 0.978,
+   "standard": "supported",
+   "records": 2
+  },
+  {
+   "photo": "c8a6024135e6",
+   "name": "Jim Mattis",
+   "truth": "conflict",
+   "robust": "supported",
+   "robust_confidence": 0.816,
+   "standard": "supported",
+   "records": 4
+  }
+ ]
+}

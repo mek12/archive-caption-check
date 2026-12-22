@@ -1,0 +1,519 @@
+{
+ "split": "val",
+ "examples": 13148,
+ "photos": 6574,
+ "evidence_available_pct": 67.0,
+ "target_coverage": 0.6,
+ "results": {
+  "zero_shot_siglip": {
+   "auc": [
+    62.51,
+    0.0
+   ],
+   "acc_all": [
+    58.64,
+    0.0
+   ],
+   "acc@80": [
+    60.59,
+    0.0
+   ],
+   "acc@60": [
+    63.25,
+    0.0
+   ],
+   "acc@40": [
+    66.17,
+    0.0
+   ],
+   "aurc": [
+    34.27,
+    0.0
+   ],
+   "decided": [
+    60.92,
+    0.0
+   ],
+   "acc_decided": [
+    63.12,
+    0.0
+   ],
+   "auc_person": [
+    64.18,
+    0.0
+   ],
+   "auc_place": [
+    57.63,
+    0.0
+   ],
+   "decided_removed": [
+    60.92,
+    0.0
+   ],
+   "decided_irrelevant": [
+    60.92,
+    0.0
+   ],
+   "false_support_before": [
+    22.71,
+    0.0
+   ],
+   "false_support_mislabeled": [
+    22.71,
+    0.0
+   ]
+  },
+  "metadata_rule": {
+   "auc": [
+    62.8,
+    0.0
+   ],
+   "acc_all": [
+    64.61,
+    0.0
+   ],
+   "acc@80": [
+    68.36,
+    0.0
+   ],
+   "acc@60": [
+    74.28,
+    0.0
+   ],
+   "acc@40": [
+    80.17,
+    0.0
+   ],
+   "aurc": [
+    23.03,
+    0.0
+   ],
+   "decided": [
+    56.27,
+    0.0
+   ],
+   "acc_decided": [
+    75.17,
+    0.0
+   ],
+   "auc_person": [
+    61.39,
+    0.0
+   ],
+   "auc_place": [
+    66.53,
+    0.0
+   ],
+   "decided_removed": [
+    0.0,
+    0.0
+   ],
+   "decided_irrelevant": [
+    0.0,
+    0.0
+   ],
+   "false_support_before": [
+    14.68,
+    0.0
+   ],
+   "false_support_mislabeled": [
+    61.8,
+    0.0
+   ]
+  },
+  "full": {
+   "auc": [
+    83.78,
+    0.48
+   ],
+   "acc_all": [
+    74.73,
+    0.81
+   ],
+   "acc@80": [
+    79.47,
+    0.66
+   ],
+   "acc@60": [
+    84.36,
+    0.47
+   ],
+   "acc@40": [
+    92.41,
+    0.5
+   ],
+   "aurc": [
+    11.77,
+    0.37
+   ],
+   "decided": [
+    55.67,
+    0.35
+   ],
+   "acc_decided": [
+    86.26,
+    0.41
+   ],
+   "auc_person": [
+    84.23,
+    0.57
+   ],
+   "auc_place": [
+    82.77,
+    0.36
+   ],
+   "decided_removed": [
+    0.0,
+    0.0
+   ],
+   "decided_irrelevant": [
+    0.0,
+    0.0
+   ],
+   "false_support_before": [
+    6.8,
+    1.26
+   ],
+   "false_support_mislabeled": [
+    37.78,
+    2.9
+   ]
+  },
+  "no_evidence_removal": {
+   "auc": [
+    84.45,
+    0.3
+   ],
+   "acc_all": [
+    75.06,
+    0.89
+   ],
+   "acc@80": [
+    79.74,
+    0.72
+   ],
+   "acc@60": [
+    84.21,
+    0.72
+   ],
+   "acc@40": [
+    92.5,
+    0.47
+   ],
+   "aurc": [
+    11.65,
+    0.26
+   ],
+   "decided": [
+    55.63,
+    0.21
+   ],
+   "acc_decided": [
+    86.3,
+    0.61
+   ],
+   "auc_person": [
+    85.0,
+    0.5
+   ],
+   "auc_place": [
+    82.99,
+    0.52
+   ],
+   "decided_removed": [
+    0.0,
+    0.01
+   ],
+   "decided_irrelevant": [
+    0.02,
+    0.03
+   ],
+   "false_support_before": [
+    6.15,
+    1.22
+   ],
+   "false_support_mislabeled": [
+    36.74,
+    1.99
+   ]
+  },
+  "binary_confidence": {
+   "auc": [
+    86.39,
+    0.19
+   ],
+   "acc_all": [
+    76.78,
+    0.18
+   ],
+   "acc@80": [
+    82.56,
+    0.11
+   ],
+   "acc@60": [
+    88.76,
+    0.08
+   ],
+   "acc@40": [
+    93.95,
+    0.22
+   ],
+   "aurc": [
+    9.64,
+    0.1
+   ],
+   "decided": [
+    58.9,
+    0.61
+   ],
+   "acc_decided": [
+    89.05,
+    0.11
+   ],
+   "auc_person": [
+    87.08,
+    0.17
+   ],
+   "auc_place": [
+    84.34,
+    0.27
+   ],
+   "decided_removed": [
+    38.71,
+    2.95
+   ],
+   "decided_irrelevant": [
+    38.01,
+    5.48
+   ],
+   "false_support_before": [
+    4.84,
+    1.05
+   ],
+   "false_support_mislabeled": [
+    31.05,
+    2.17
+   ]
+  },
+  "no_archive": {
+   "auc": [
+    82.34,
+    0.1
+   ],
+   "acc_all": [
+    73.16,
+    0.29
+   ],
+   "acc@80": [
+    78.14,
+    0.24
+   ],
+   "acc@60": [
+    83.78,
+    0.36
+   ],
+   "acc@40": [
+    90.06,
+    0.23
+   ],
+   "aurc": [
+    13.09,
+    0.17
+   ],
+   "decided": [
+    61.62,
+    0.12
+   ],
+   "acc_decided": [
+    83.31,
+    0.38
+   ],
+   "auc_person": [
+    83.13,
+    0.08
+   ],
+   "auc_place": [
+    80.03,
+    0.23
+   ],
+   "decided_removed": [
+    61.62,
+    0.12
+   ],
+   "decided_irrelevant": [
+    61.62,
+    0.12
+   ],
+   "false_support_before": [
+    7.64,
+    1.31
+   ],
+   "false_support_mislabeled": [
+    7.64,
+    1.31
+   ]
+  },
+  "text_only": {
+   "auc": [
+    65.95,
+    0.55
+   ],
+   "acc_all": [
+    61.13,
+    0.42
+   ],
+   "acc@80": [
+    63.54,
+    0.55
+   ],
+   "acc@60": [
+    66.35,
+    0.65
+   ],
+   "acc@40": [
+    70.28,
+    0.86
+   ],
+   "aurc": [
+    30.07,
+    0.57
+   ],
+   "decided": [
+    60.3,
+    0.48
+   ],
+   "acc_decided": [
+    66.33,
+    0.67
+   ],
+   "auc_person": [
+    65.01,
+    0.56
+   ],
+   "auc_place": [
+    68.51,
+    0.65
+   ],
+   "decided_removed": [
+    60.3,
+    0.48
+   ],
+   "decided_irrelevant": [
+    60.3,
+    0.48
+   ],
+   "false_support_before": [
+    18.92,
+    1.39
+   ],
+   "false_support_mislabeled": [
+    18.92,
+    1.39
+   ]
+  }
+ },
+ "full_minus_other_95ci": {
+  "zero_shot_siglip": {
+   "acc60": [
+    21.11,
+    20.14,
+    21.93
+   ],
+   "aurc": [
+    -22.5,
+    -23.1,
+    -21.89
+   ],
+   "auc": [
+    21.27,
+    20.7,
+    21.86
+   ]
+  },
+  "metadata_rule": {
+   "acc60": [
+    10.08,
+    9.27,
+    10.84
+   ],
+   "aurc": [
+    -11.27,
+    -11.92,
+    -10.63
+   ],
+   "auc": [
+    20.98,
+    20.41,
+    21.48
+   ]
+  },
+  "no_evidence_removal": {
+   "acc60": [
+    0.15,
+    -0.06,
+    0.29
+   ],
+   "aurc": [
+    0.12,
+    0.03,
+    0.2
+   ],
+   "auc": [
+    -0.67,
+    -0.79,
+    -0.56
+   ]
+  },
+  "binary_confidence": {
+   "acc60": [
+    -4.4,
+    -5.02,
+    -3.87
+   ],
+   "aurc": [
+    2.13,
+    1.9,
+    2.35
+   ],
+   "auc": [
+    -2.61,
+    -2.89,
+    -2.34
+   ]
+  },
+  "no_archive": {
+   "acc60": [
+    0.58,
+    -0.31,
+    1.45
+   ],
+   "aurc": [
+    -1.32,
+    -1.83,
+    -0.81
+   ],
+   "auc": [
+    1.44,
+    0.85,
+    2.05
+   ]
+  },
+  "text_only": {
+   "acc60": [
+    18.01,
+    16.76,
+    19.08
+   ],
+   "aurc": [
+    -18.3,
+    -19.25,
+    -17.36
+   ],
+   "auc": [
+    17.83,
+    16.9,
+    18.71
+   ]
+  }
+ }
+}

@@ -1,0 +1,35 @@
+[
+ {
+  "title": "1 Correct caption",
+  "photo": "DGM4/origin/washington_post/0329/662.jpg",
+  "caption": "Roger Federer needed 87 minutes to beat Richard Gasquet in the quarterfinals"
+ },
+ {
+  "title": "2 Wrong name",
+  "photo": "DGM4/origin/washington_post/0329/662.jpg",
+  "caption": "LeBron James needed 87 minutes to beat Richard Gasquet in the quarterfinals"
+ },
+ {
+  "title": "3 Wrong name and wrong archive record",
+  "photo": "DGM4/origin/washington_post/0329/662.jpg",
+  "caption": "LeBron James needed 87 minutes to beat Richard Gasquet in the quarterfinals",
+  "wrong_record": true
+ },
+ {
+  "title": "4 Archive has no record",
+  "photo": "DGM4/origin/washington_post/0329/662.jpg",
+  "caption": "Roger Federer needed 87 minutes to beat Richard Gasquet in the quarterfinals",
+  "remove_evidence": true
+ },
+ {
+  "title": "5 Blurred photo",
+  "photo": "DGM4/origin/washington_post/0525/123.jpg",
+  "caption": "Taylor Swift accepts the award for album of the year",
+  "degrade": "blur"
+ },
+ {
+  "title": "6 Error the model misses",
+  "photo": "DGM4/origin/bbc/0284/281.jpg",
+  "caption": "Taylor Swift and Lulu headlined the closing ceremony at Hampden"
+ }
+]

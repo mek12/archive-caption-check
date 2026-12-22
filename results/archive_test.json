@@ -1,0 +1,114 @@
+{
+ "examples": {
+  "train": 28000,
+  "val": 13148
+ },
+ "archive_records": 53077,
+ "mean_near_duplicates_removed": 0.081,
+ "both_entities_in_archive_%": 50.0,
+ "zero_shot_SigLIP_AUC": 62.25,
+ "models": {
+  "entity_frequency": {
+   "AUC": 51.74,
+   "std": 0.34,
+   "accuracy": 51.05,
+   "pairwise_accuracy": 43.86,
+   "person_auc": 49.98,
+   "place_auc": 55.31,
+   "both_in_archive_auc": 51.97,
+   "missing_from_archive_auc": 51.79
+  },
+  "text_only": {
+   "AUC": 69.13,
+   "std": 0.39,
+   "accuracy": 63.67,
+   "pairwise_accuracy": 69.87,
+   "person_auc": 67.81,
+   "place_auc": 72.77,
+   "both_in_archive_auc": 70.79,
+   "missing_from_archive_auc": 67.36
+  },
+  "image+text (no archive)": {
+   "AUC": 81.36,
+   "std": 0.12,
+   "accuracy": 72.47,
+   "pairwise_accuracy": 81.45,
+   "person_auc": 82.27,
+   "place_auc": 78.51,
+   "both_in_archive_auc": 83.66,
+   "missing_from_archive_auc": 78.84
+  },
+  "text+text_archive (no image)": {
+   "AUC": 71.84,
+   "std": 0.19,
+   "accuracy": 65.4,
+   "pairwise_accuracy": 72.11,
+   "person_auc": 70.56,
+   "place_auc": 75.44,
+   "both_in_archive_auc": 74.36,
+   "missing_from_archive_auc": 69.1
+  },
+  "image_archive_only": {
+   "AUC": 71.87,
+   "std": 0.35,
+   "accuracy": 62.51,
+   "pairwise_accuracy": 64.97,
+   "person_auc": 72.34,
+   "place_auc": 69.84,
+   "both_in_archive_auc": 77.49,
+   "missing_from_archive_auc": 65.03
+  },
+  "image+text+shuffled_archive": {
+   "AUC": 81.56,
+   "std": 0.1,
+   "accuracy": 72.78,
+   "pairwise_accuracy": 81.58,
+   "person_auc": 82.5,
+   "place_auc": 78.66,
+   "both_in_archive_auc": 83.77,
+   "missing_from_archive_auc": 79.18
+  },
+  "image+text+archive": {
+   "AUC": 83.84,
+   "std": 0.15,
+   "accuracy": 74.9,
+   "pairwise_accuracy": 83.8,
+   "person_auc": 84.67,
+   "place_auc": 81.25,
+   "both_in_archive_auc": 86.72,
+   "missing_from_archive_auc": 80.55
+  }
+ },
+ "auc_gain_95ci": {
+  "entity_frequency": [
+   33.32,
+   32.31,
+   34.35
+  ],
+  "text_only": [
+   14.51,
+   13.68,
+   15.31
+  ],
+  "image+text (no archive)": [
+   2.53,
+   2.21,
+   2.85
+  ],
+  "text+text_archive (no image)": [
+   11.77,
+   11.03,
+   12.49
+  ],
+  "image_archive_only": [
+   12.62,
+   11.84,
+   13.44
+  ],
+  "image+text+shuffled_archive": [
+   2.4,
+   2.12,
+   2.69
+  ]
+ }
+}

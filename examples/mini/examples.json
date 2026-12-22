@@ -1,0 +1,59 @@
+[
+ {
+  "title": "1 Correct caption",
+  "photo": "mini/photos/wikimedia/1a259df58d1b.jpg",
+  "caption": "Dmitry Medvedev on state visit in Turkey",
+  "expect": [
+   "Dmitry Medvedev",
+   "supported"
+  ]
+ },
+ {
+  "title": "2 Wrong name",
+  "photo": "mini/photos/wikimedia/1a259df58d1b.jpg",
+  "caption": "Mike Pence on state visit in Turkey",
+  "expect": [
+   "Mike Pence",
+   "conflict"
+  ]
+ },
+ {
+  "title": "3 Wrong name and wrong archive record",
+  "photo": "mini/photos/wikimedia/1a259df58d1b.jpg",
+  "caption": "Mike Pence on state visit in Turkey",
+  "wrong_record": true,
+  "expect": [
+   "Mike Pence",
+   "conflict"
+  ]
+ },
+ {
+  "title": "4 Archive has no record",
+  "photo": "mini/photos/wikimedia/1a259df58d1b.jpg",
+  "caption": "Dmitry Medvedev on state visit in Turkey",
+  "remove_evidence": true,
+  "expect": [
+   "Dmitry Medvedev",
+   "cannot_verify"
+  ]
+ },
+ {
+  "title": "5 Blurred photo",
+  "photo": "mini/photos/wikimedia/1a259df58d1b.jpg",
+  "caption": "Dmitry Medvedev on state visit in Turkey",
+  "degrade": "blur",
+  "expect": [
+   "Dmitry Medvedev",
+   "cannot_verify"
+  ]
+ },
+ {
+  "title": "6 Error the model misses",
+  "photo": "mini/photos/wikimedia/d8da0e850e50.jpg",
+  "caption": "Dmitry Medvedev meets with a defense minister in Ankara",
+  "expect": [
+   "Dmitry Medvedev",
+   "supported"
+  ]
+ }
+]

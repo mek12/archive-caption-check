@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[report axis,width=.92\linewidth,height=6cm,xmin=0,xmax=105,ymin=55,ymax=100,xlabel={Share of claims decided, most confident first (\%)},ylabel={Accuracy (\%)},legend style={at={(0.5,1.04)},anchor=south,legend columns=4}]
+\addplot[cRobust,line width=1.2pt,mark=*,mark size=2.2pt,mark repeat=4,mark phase=2] coordinates {(5,99.25) (10,98.84) (15,98.07) (20,97.21) (25,96.19) (30,95.19) (35,94.05) (40,92.89) (45,91.51) (50,90.14) (55,88.79) (60,87.45) (65,85.98) (70,84.54) (75,83.12) (80,81.65) (85,80.26) (90,78.82) (95,77.47) (100,76.14)};\addlegendentry{Robust (proposed)}
+\addplot[cStandard,line width=1.2pt,mark=square*,mark size=2.2pt,mark repeat=4,mark phase=2] coordinates {(5,99.42) (10,99.07) (15,98.50) (20,97.70) (25,96.77) (30,95.72) (35,94.68) (40,93.50) (45,92.32) (50,91.05) (55,89.71) (60,88.32) (65,86.83) (70,85.38) (75,83.90) (80,82.41) (85,80.99) (90,79.58) (95,78.16) (100,76.79)};\addlegendentry{Standard}
+\addplot[cNoarch,line width=1.2pt,mark=triangle*,mark size=2.2pt,mark repeat=4,mark phase=2] coordinates {(5,99.25) (10,98.54) (15,97.15) (20,95.82) (25,94.44) (30,92.83) (35,91.24) (40,89.48) (45,87.80) (50,86.19) (55,84.54) (60,83.05) (65,81.51) (70,80.01) (75,78.65) (80,77.31) (85,76.02) (90,74.77) (95,73.56) (100,72.45)};\addlegendentry{No archive}
+\addplot[cRule,line width=1.2pt,mark=diamond*,mark size=2.2pt,mark repeat=4,mark phase=2] coordinates {(5,84.05) (10,84.55) (15,85.00) (20,84.68) (25,83.88) (30,82.92) (35,81.39) (40,79.49) (45,77.92) (50,76.15) (55,74.63) (60,73.10) (65,71.64) (70,70.24) (75,68.89) (80,67.58) (85,66.47) (90,65.67) (95,64.85) (100,64.05)};\addlegendentry{Archive rule}
+\end{axis}
+\end{tikzpicture}

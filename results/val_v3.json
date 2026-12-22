@@ -1,0 +1,1551 @@
+{
+ "split": "val",
+ "examples": 13148,
+ "photos": 6574,
+ "photos_with_corruptible_archive": 4333,
+ "photos_with_wrong_caption": 4333,
+ "claims_named_in_archive_pct": 67.0,
+ "target_coverage": 0.6,
+ "results": {
+  "zero_shot_siglip": {
+   "auc": [
+    62.51,
+    0.0
+   ],
+   "acc_all": [
+    58.64,
+    0.0
+   ],
+   "acc@80": [
+    60.59,
+    0.0
+   ],
+   "acc@60": [
+    63.25,
+    0.0
+   ],
+   "acc@40": [
+    66.17,
+    0.0
+   ],
+   "aurc": [
+    34.27,
+    0.0
+   ],
+   "decided": [
+    60.92,
+    0.0
+   ],
+   "acc_decided": [
+    63.12,
+    0.0
+   ],
+   "cited_decided": [
+    40.99,
+    0.0
+   ],
+   "cited_acc": [
+    65.06,
+    0.0
+   ],
+   "auc_person": [
+    64.18,
+    0.0
+   ],
+   "auc_place": [
+    57.63,
+    0.0
+   ],
+   "decided_removed": [
+    60.92,
+    0.0
+   ],
+   "auc_removed": [
+    62.51,
+    0.0
+   ],
+   "auc_clean": [
+    64.32,
+    0.0
+   ],
+   "acc_decided_clean": [
+    65.12,
+    0.0
+   ],
+   "false_support_clean": [
+    22.71,
+    0.0
+   ],
+   "decided_clean": [
+    61.17,
+    0.0
+   ],
+   "auc_bad1": [
+    64.32,
+    0.0
+   ],
+   "acc_decided_bad1": [
+    65.12,
+    0.0
+   ],
+   "false_support_bad1": [
+    22.71,
+    0.0
+   ],
+   "decided_bad1": [
+    61.17,
+    0.0
+   ],
+   "auc_bad3": [
+    64.32,
+    0.0
+   ],
+   "acc_decided_bad3": [
+    65.12,
+    0.0
+   ],
+   "false_support_bad3": [
+    22.71,
+    0.0
+   ],
+   "decided_bad3": [
+    61.17,
+    0.0
+   ],
+   "auc_cleanw": [
+    64.32,
+    0.0
+   ],
+   "acc_decided_cleanw": [
+    65.12,
+    0.0
+   ],
+   "false_support_cleanw": [
+    22.71,
+    0.0
+   ],
+   "decided_cleanw": [
+    61.17,
+    0.0
+   ],
+   "auc_wrongcap": [
+    64.32,
+    0.0
+   ],
+   "acc_decided_wrongcap": [
+    65.12,
+    0.0
+   ],
+   "false_support_wrongcap": [
+    22.71,
+    0.0
+   ],
+   "decided_wrongcap": [
+    61.17,
+    0.0
+   ]
+  },
+  "metadata_rule": {
+   "auc": [
+    62.8,
+    0.0
+   ],
+   "acc_all": [
+    64.61,
+    0.0
+   ],
+   "acc@80": [
+    68.36,
+    0.0
+   ],
+   "acc@60": [
+    74.28,
+    0.0
+   ],
+   "acc@40": [
+    80.17,
+    0.0
+   ],
+   "aurc": [
+    23.03,
+    0.0
+   ],
+   "decided": [
+    56.27,
+    0.0
+   ],
+   "acc_decided": [
+    75.17,
+    0.0
+   ],
+   "cited_decided": [
+    56.27,
+    0.0
+   ],
+   "cited_acc": [
+    75.17,
+    0.0
+   ],
+   "auc_person": [
+    61.39,
+    0.0
+   ],
+   "auc_place": [
+    66.53,
+    0.0
+   ],
+   "decided_removed": [
+    0.0,
+    0.0
+   ],
+   "auc_removed": [
+    50.0,
+    0.0
+   ],
+   "auc_clean": [
+    79.67,
+    0.0
+   ],
+   "acc_decided_clean": [
+    75.73,
+    0.0
+   ],
+   "false_support_clean": [
+    14.68,
+    0.0
+   ],
+   "decided_clean": [
+    83.96,
+    0.0
+   ],
+   "auc_bad1": [
+    29.98,
+    0.0
+   ],
+   "acc_decided_bad1": [
+    37.96,
+    0.0
+   ],
+   "false_support_bad1": [
+    61.8,
+    0.0
+   ],
+   "decided_bad1": [
+    76.46,
+    0.0
+   ],
+   "auc_bad3": [
+    19.75,
+    0.0
+   ],
+   "acc_decided_bad3": [
+    30.5,
+    0.0
+   ],
+   "false_support_bad3": [
+    61.8,
+    0.0
+   ],
+   "decided_bad3": [
+    71.32,
+    0.0
+   ],
+   "auc_cleanw": [
+    79.67,
+    0.0
+   ],
+   "acc_decided_cleanw": [
+    75.73,
+    0.0
+   ],
+   "false_support_cleanw": [
+    14.68,
+    0.0
+   ],
+   "decided_cleanw": [
+    83.96,
+    0.0
+   ],
+   "auc_wrongcap": [
+    29.98,
+    0.0
+   ],
+   "acc_decided_wrongcap": [
+    37.96,
+    0.0
+   ],
+   "false_support_wrongcap": [
+    61.8,
+    0.0
+   ],
+   "decided_wrongcap": [
+    76.46,
+    0.0
+   ]
+  },
+  "robust": {
+   "auc": [
+    85.78,
+    0.32
+   ],
+   "acc_all": [
+    76.5,
+    0.21
+   ],
+   "acc@80": [
+    81.96,
+    0.33
+   ],
+   "acc@60": [
+    87.83,
+    0.52
+   ],
+   "acc@40": [
+    93.52,
+    0.25
+   ],
+   "aurc": [
+    10.17,
+    0.25
+   ],
+   "decided": [
+    59.99,
+    0.55
+   ],
+   "acc_decided": [
+    87.84,
+    0.46
+   ],
+   "cited_decided": [
+    47.25,
+    0.35
+   ],
+   "cited_acc": [
+    88.96,
+    0.6
+   ],
+   "auc_person": [
+    86.43,
+    0.3
+   ],
+   "auc_place": [
+    83.99,
+    0.38
+   ],
+   "decided_removed": [
+    46.06,
+    1.39
+   ],
+   "auc_removed": [
+    81.65,
+    0.13
+   ],
+   "auc_clean": [
+    89.7,
+    0.34
+   ],
+   "acc_decided_clean": [
+    89.26,
+    0.61
+   ],
+   "false_support_clean": [
+    4.67,
+    1.01
+   ],
+   "decided_clean": [
+    70.73,
+    0.53
+   ],
+   "auc_bad1": [
+    86.53,
+    0.14
+   ],
+   "acc_decided_bad1": [
+    86.48,
+    0.19
+   ],
+   "false_support_bad1": [
+    7.46,
+    1.37
+   ],
+   "decided_bad1": [
+    66.84,
+    0.57
+   ],
+   "auc_bad3": [
+    83.49,
+    0.52
+   ],
+   "acc_decided_bad3": [
+    83.97,
+    0.34
+   ],
+   "false_support_bad3": [
+    10.27,
+    1.75
+   ],
+   "decided_bad3": [
+    63.88,
+    0.68
+   ],
+   "auc_cleanw": [
+    89.7,
+    0.34
+   ],
+   "acc_decided_cleanw": [
+    89.26,
+    0.61
+   ],
+   "false_support_cleanw": [
+    4.67,
+    1.01
+   ],
+   "decided_cleanw": [
+    70.73,
+    0.53
+   ],
+   "auc_wrongcap": [
+    87.72,
+    0.13
+   ],
+   "acc_decided_wrongcap": [
+    87.52,
+    0.23
+   ],
+   "false_support_wrongcap": [
+    6.26,
+    1.38
+   ],
+   "decided_wrongcap": [
+    67.42,
+    0.71
+   ]
+  },
+  "mislabel_training_only": {
+   "auc": [
+    85.76,
+    0.31
+   ],
+   "acc_all": [
+    76.46,
+    0.35
+   ],
+   "acc@80": [
+    81.88,
+    0.55
+   ],
+   "acc@60": [
+    87.77,
+    0.47
+   ],
+   "acc@40": [
+    93.3,
+    0.44
+   ],
+   "aurc": [
+    10.2,
+    0.3
+   ],
+   "decided": [
+    59.55,
+    0.64
+   ],
+   "acc_decided": [
+    87.89,
+    0.49
+   ],
+   "cited_decided": [
+    47.14,
+    0.62
+   ],
+   "cited_acc": [
+    89.05,
+    0.35
+   ],
+   "auc_person": [
+    86.46,
+    0.33
+   ],
+   "auc_place": [
+    83.83,
+    0.35
+   ],
+   "decided_removed": [
+    44.05,
+    1.22
+   ],
+   "auc_removed": [
+    80.43,
+    0.57
+   ],
+   "auc_clean": [
+    89.72,
+    0.3
+   ],
+   "acc_decided_clean": [
+    89.3,
+    0.38
+   ],
+   "false_support_clean": [
+    4.81,
+    1.25
+   ],
+   "decided_clean": [
+    70.6,
+    0.88
+   ],
+   "auc_bad1": [
+    85.75,
+    0.49
+   ],
+   "acc_decided_bad1": [
+    85.75,
+    0.47
+   ],
+   "false_support_bad1": [
+    8.28,
+    1.86
+   ],
+   "decided_bad1": [
+    66.42,
+    0.83
+   ],
+   "auc_bad3": [
+    82.19,
+    0.46
+   ],
+   "acc_decided_bad3": [
+    82.74,
+    0.48
+   ],
+   "false_support_bad3": [
+    11.67,
+    2.23
+   ],
+   "decided_bad3": [
+    63.26,
+    0.95
+   ],
+   "auc_cleanw": [
+    89.72,
+    0.3
+   ],
+   "acc_decided_cleanw": [
+    89.3,
+    0.38
+   ],
+   "false_support_cleanw": [
+    4.81,
+    1.25
+   ],
+   "decided_cleanw": [
+    70.6,
+    0.88
+   ],
+   "auc_wrongcap": [
+    87.21,
+    0.48
+   ],
+   "acc_decided_wrongcap": [
+    87.13,
+    0.4
+   ],
+   "false_support_wrongcap": [
+    6.77,
+    1.4
+   ],
+   "decided_wrongcap": [
+    67.15,
+    0.93
+   ]
+  },
+  "removal_training_only": {
+   "auc": [
+    86.4,
+    0.15
+   ],
+   "acc_all": [
+    76.73,
+    0.26
+   ],
+   "acc@80": [
+    82.37,
+    0.41
+   ],
+   "acc@60": [
+    88.65,
+    0.3
+   ],
+   "acc@40": [
+    94.06,
+    0.27
+   ],
+   "aurc": [
+    9.73,
+    0.14
+   ],
+   "decided": [
+    59.38,
+    0.76
+   ],
+   "acc_decided": [
+    88.82,
+    0.45
+   ],
+   "cited_decided": [
+    48.23,
+    0.92
+   ],
+   "cited_acc": [
+    89.64,
+    0.32
+   ],
+   "auc_person": [
+    87.04,
+    0.17
+   ],
+   "auc_place": [
+    84.53,
+    0.1
+   ],
+   "decided_removed": [
+    40.92,
+    3.3
+   ],
+   "auc_removed": [
+    81.23,
+    0.27
+   ],
+   "auc_clean": [
+    90.46,
+    0.1
+   ],
+   "acc_decided_clean": [
+    89.94,
+    0.33
+   ],
+   "false_support_clean": [
+    3.97,
+    0.4
+   ],
+   "decided_clean": [
+    72.22,
+    1.36
+   ],
+   "auc_bad1": [
+    68.45,
+    2.53
+   ],
+   "acc_decided_bad1": [
+    69.06,
+    2.0
+   ],
+   "false_support_bad1": [
+    27.1,
+    3.25
+   ],
+   "decided_bad1": [
+    64.49,
+    0.81
+   ],
+   "auc_bad3": [
+    61.22,
+    3.36
+   ],
+   "acc_decided_bad3": [
+    62.84,
+    2.67
+   ],
+   "false_support_bad3": [
+    32.7,
+    3.89
+   ],
+   "decided_bad3": [
+    61.85,
+    1.04
+   ],
+   "auc_cleanw": [
+    90.46,
+    0.1
+   ],
+   "acc_decided_cleanw": [
+    89.94,
+    0.33
+   ],
+   "false_support_cleanw": [
+    3.97,
+    0.4
+   ],
+   "decided_cleanw": [
+    72.22,
+    1.36
+   ],
+   "auc_wrongcap": [
+    71.53,
+    3.0
+   ],
+   "acc_decided_wrongcap": [
+    71.53,
+    2.69
+   ],
+   "false_support_wrongcap": [
+    24.06,
+    4.21
+   ],
+   "decided_wrongcap": [
+    64.19,
+    1.0
+   ]
+  },
+  "standard": {
+   "auc": [
+    86.43,
+    0.15
+   ],
+   "acc_all": [
+    76.86,
+    0.24
+   ],
+   "acc@80": [
+    82.58,
+    0.18
+   ],
+   "acc@60": [
+    88.7,
+    0.11
+   ],
+   "acc@40": [
+    94.01,
+    0.17
+   ],
+   "aurc": [
+    9.63,
+    0.11
+   ],
+   "decided": [
+    58.99,
+    0.54
+   ],
+   "acc_decided": [
+    88.99,
+    0.1
+   ],
+   "cited_decided": [
+    48.22,
+    1.05
+   ],
+   "cited_acc": [
+    89.89,
+    0.52
+   ],
+   "auc_person": [
+    87.1,
+    0.15
+   ],
+   "auc_place": [
+    84.43,
+    0.23
+   ],
+   "decided_removed": [
+    38.45,
+    3.01
+   ],
+   "auc_removed": [
+    80.33,
+    0.26
+   ],
+   "auc_clean": [
+    90.63,
+    0.25
+   ],
+   "acc_decided_clean": [
+    90.2,
+    0.51
+   ],
+   "false_support_clean": [
+    4.62,
+    0.94
+   ],
+   "decided_clean": [
+    72.17,
+    1.5
+   ],
+   "auc_bad1": [
+    67.16,
+    1.61
+   ],
+   "acc_decided_bad1": [
+    67.9,
+    1.31
+   ],
+   "false_support_bad1": [
+    29.84,
+    1.93
+   ],
+   "decided_bad1": [
+    64.69,
+    1.4
+   ],
+   "auc_bad3": [
+    59.32,
+    2.28
+   ],
+   "acc_decided_bad3": [
+    61.4,
+    2.1
+   ],
+   "false_support_bad3": [
+    35.91,
+    2.1
+   ],
+   "decided_bad3": [
+    62.36,
+    1.25
+   ],
+   "auc_cleanw": [
+    90.63,
+    0.25
+   ],
+   "acc_decided_cleanw": [
+    90.2,
+    0.51
+   ],
+   "false_support_cleanw": [
+    4.62,
+    0.94
+   ],
+   "decided_cleanw": [
+    72.17,
+    1.5
+   ],
+   "auc_wrongcap": [
+    70.71,
+    1.59
+   ],
+   "acc_decided_wrongcap": [
+    70.65,
+    1.32
+   ],
+   "false_support_wrongcap": [
+    26.44,
+    2.54
+   ],
+   "decided_wrongcap": [
+    64.34,
+    1.39
+   ]
+  },
+  "no_archive": {
+   "auc": [
+    82.34,
+    0.1
+   ],
+   "acc_all": [
+    73.16,
+    0.29
+   ],
+   "acc@80": [
+    78.14,
+    0.24
+   ],
+   "acc@60": [
+    83.78,
+    0.36
+   ],
+   "acc@40": [
+    90.06,
+    0.23
+   ],
+   "aurc": [
+    13.09,
+    0.17
+   ],
+   "decided": [
+    61.62,
+    0.12
+   ],
+   "acc_decided": [
+    83.31,
+    0.38
+   ],
+   "cited_decided": [
+    43.51,
+    0.5
+   ],
+   "cited_acc": [
+    85.28,
+    0.2
+   ],
+   "auc_person": [
+    83.13,
+    0.08
+   ],
+   "auc_place": [
+    80.03,
+    0.23
+   ],
+   "decided_removed": [
+    61.62,
+    0.12
+   ],
+   "auc_removed": [
+    82.34,
+    0.1
+   ],
+   "auc_clean": [
+    85.04,
+    0.11
+   ],
+   "acc_decided_clean": [
+    85.44,
+    0.19
+   ],
+   "false_support_clean": [
+    7.64,
+    1.31
+   ],
+   "decided_clean": [
+    65.17,
+    0.75
+   ],
+   "auc_bad1": [
+    85.04,
+    0.11
+   ],
+   "acc_decided_bad1": [
+    85.44,
+    0.19
+   ],
+   "false_support_bad1": [
+    7.64,
+    1.31
+   ],
+   "decided_bad1": [
+    65.17,
+    0.75
+   ],
+   "auc_bad3": [
+    85.04,
+    0.11
+   ],
+   "acc_decided_bad3": [
+    85.44,
+    0.19
+   ],
+   "false_support_bad3": [
+    7.64,
+    1.31
+   ],
+   "decided_bad3": [
+    65.17,
+    0.75
+   ],
+   "auc_cleanw": [
+    85.04,
+    0.11
+   ],
+   "acc_decided_cleanw": [
+    85.44,
+    0.19
+   ],
+   "false_support_cleanw": [
+    7.64,
+    1.31
+   ],
+   "decided_cleanw": [
+    65.17,
+    0.75
+   ],
+   "auc_wrongcap": [
+    85.04,
+    0.11
+   ],
+   "acc_decided_wrongcap": [
+    85.44,
+    0.19
+   ],
+   "false_support_wrongcap": [
+    7.64,
+    1.31
+   ],
+   "decided_wrongcap": [
+    65.17,
+    0.75
+   ]
+  },
+  "text_only": {
+   "auc": [
+    65.95,
+    0.55
+   ],
+   "acc_all": [
+    61.13,
+    0.42
+   ],
+   "acc@80": [
+    63.54,
+    0.55
+   ],
+   "acc@60": [
+    66.35,
+    0.65
+   ],
+   "acc@40": [
+    70.28,
+    0.86
+   ],
+   "aurc": [
+    30.07,
+    0.57
+   ],
+   "decided": [
+    60.3,
+    0.48
+   ],
+   "acc_decided": [
+    66.33,
+    0.67
+   ],
+   "cited_decided": [
+    41.34,
+    0.5
+   ],
+   "cited_acc": [
+    67.67,
+    0.65
+   ],
+   "auc_person": [
+    65.01,
+    0.56
+   ],
+   "auc_place": [
+    68.51,
+    0.65
+   ],
+   "decided_removed": [
+    60.3,
+    0.48
+   ],
+   "auc_removed": [
+    65.95,
+    0.55
+   ],
+   "auc_clean": [
+    67.56,
+    0.64
+   ],
+   "acc_decided_clean": [
+    67.78,
+    0.66
+   ],
+   "false_support_clean": [
+    18.92,
+    1.39
+   ],
+   "decided_clean": [
+    61.77,
+    0.77
+   ],
+   "auc_bad1": [
+    67.56,
+    0.64
+   ],
+   "acc_decided_bad1": [
+    67.78,
+    0.66
+   ],
+   "false_support_bad1": [
+    18.92,
+    1.39
+   ],
+   "decided_bad1": [
+    61.77,
+    0.77
+   ],
+   "auc_bad3": [
+    67.56,
+    0.64
+   ],
+   "acc_decided_bad3": [
+    67.78,
+    0.66
+   ],
+   "false_support_bad3": [
+    18.92,
+    1.39
+   ],
+   "decided_bad3": [
+    61.77,
+    0.77
+   ],
+   "auc_cleanw": [
+    67.56,
+    0.64
+   ],
+   "acc_decided_cleanw": [
+    67.78,
+    0.66
+   ],
+   "false_support_cleanw": [
+    18.92,
+    1.39
+   ],
+   "decided_cleanw": [
+    61.77,
+    0.77
+   ],
+   "auc_wrongcap": [
+    67.56,
+    0.64
+   ],
+   "acc_decided_wrongcap": [
+    67.78,
+    0.66
+   ],
+   "false_support_wrongcap": [
+    18.92,
+    1.39
+   ],
+   "decided_wrongcap": [
+    61.77,
+    0.77
+   ]
+  },
+  "three_class": {
+   "auc": [
+    83.81,
+    0.51
+   ],
+   "acc_all": [
+    74.71,
+    0.89
+   ],
+   "acc@80": [
+    79.5,
+    0.74
+   ],
+   "acc@60": [
+    84.22,
+    0.39
+   ],
+   "acc@40": [
+    92.37,
+    0.52
+   ],
+   "aurc": [
+    11.78,
+    0.38
+   ],
+   "decided": [
+    55.66,
+    0.36
+   ],
+   "acc_decided": [
+    86.1,
+    0.36
+   ],
+   "cited_decided": [
+    55.66,
+    0.36
+   ],
+   "cited_acc": [
+    86.1,
+    0.36
+   ],
+   "auc_person": [
+    84.29,
+    0.61
+   ],
+   "auc_place": [
+    82.73,
+    0.42
+   ],
+   "decided_removed": [
+    0.0,
+    0.0
+   ],
+   "auc_removed": [
+    72.36,
+    4.18
+   ],
+   "auc_clean": [
+    90.29,
+    0.42
+   ],
+   "acc_decided_clean": [
+    86.47,
+    0.36
+   ],
+   "false_support_clean": [
+    6.35,
+    0.78
+   ],
+   "decided_clean": [
+    83.15,
+    0.55
+   ],
+   "auc_bad1": [
+    62.44,
+    1.24
+   ],
+   "acc_decided_bad1": [
+    62.31,
+    0.86
+   ],
+   "false_support_bad1": [
+    36.78,
+    2.24
+   ],
+   "decided_bad1": [
+    73.7,
+    0.9
+   ],
+   "auc_bad3": [
+    53.61,
+    1.21
+   ],
+   "acc_decided_bad3": [
+    54.73,
+    0.62
+   ],
+   "false_support_bad3": [
+    42.44,
+    2.2
+   ],
+   "decided_bad3": [
+    67.56,
+    1.04
+   ],
+   "auc_cleanw": [
+    90.29,
+    0.42
+   ],
+   "acc_decided_cleanw": [
+    86.47,
+    0.36
+   ],
+   "false_support_cleanw": [
+    6.35,
+    0.78
+   ],
+   "decided_cleanw": [
+    83.15,
+    0.55
+   ],
+   "auc_wrongcap": [
+    66.55,
+    1.82
+   ],
+   "acc_decided_wrongcap": [
+    65.1,
+    1.31
+   ],
+   "false_support_wrongcap": [
+    32.99,
+    3.24
+   ],
+   "decided_wrongcap": [
+    73.51,
+    1.31
+   ]
+  }
+ },
+ "difference_95ci": {
+  "robust - standard": {
+   "auc": [
+    -0.65,
+    -0.9,
+    -0.43
+   ],
+   "acc@60": [
+    -0.87,
+    -1.24,
+    -0.57
+   ],
+   "aurc": [
+    0.54,
+    0.31,
+    0.76
+   ],
+   "auc_bad1": [
+    19.37,
+    18.5,
+    20.1
+   ],
+   "auc_bad3": [
+    24.18,
+    23.29,
+    24.95
+   ],
+   "aurc_bad1": [
+    -22.85,
+    -23.71,
+    -21.87
+   ],
+   "auc_wrongcap": [
+    17.01,
+    16.34,
+    17.79
+   ]
+  },
+  "robust - no_archive": {
+   "auc": [
+    3.44,
+    3.06,
+    3.79
+   ],
+   "acc@60": [
+    4.05,
+    3.6,
+    4.57
+   ],
+   "aurc": [
+    -2.92,
+    -3.21,
+    -2.62
+   ],
+   "auc_bad1": [
+    1.49,
+    1.07,
+    1.92
+   ],
+   "auc_bad3": [
+    -1.55,
+    -2.04,
+    -1.06
+   ],
+   "aurc_bad1": [
+    -1.02,
+    -1.36,
+    -0.68
+   ],
+   "auc_wrongcap": [
+    2.67,
+    2.19,
+    3.13
+   ]
+  },
+  "standard - no_archive": {
+   "auc": [
+    4.09,
+    3.63,
+    4.59
+   ],
+   "acc@60": [
+    4.92,
+    4.39,
+    5.55
+   ],
+   "aurc": [
+    -3.46,
+    -3.87,
+    -3.04
+   ],
+   "auc_bad1": [
+    -17.88,
+    -18.68,
+    -17.0
+   ],
+   "auc_bad3": [
+    -25.73,
+    -26.65,
+    -24.76
+   ],
+   "aurc_bad1": [
+    21.83,
+    20.91,
+    22.72
+   ],
+   "auc_wrongcap": [
+    -14.34,
+    -15.21,
+    -13.52
+   ]
+  },
+  "robust - metadata_rule": {
+   "auc": [
+    22.98,
+    22.34,
+    23.6
+   ],
+   "acc@60": [
+    13.55,
+    12.76,
+    14.48
+   ],
+   "aurc": [
+    -12.87,
+    -13.61,
+    -12.15
+   ],
+   "auc_bad1": [
+    56.55,
+    55.72,
+    57.36
+   ],
+   "auc_bad3": [
+    63.74,
+    62.83,
+    64.6
+   ],
+   "aurc_bad1": [
+    -59.24,
+    -60.24,
+    -58.15
+   ],
+   "auc_wrongcap": [
+    57.74,
+    56.94,
+    58.54
+   ]
+  },
+  "robust - text_only": {
+   "auc": [
+    19.83,
+    19.0,
+    20.7
+   ],
+   "acc@60": [
+    21.48,
+    20.54,
+    22.41
+   ],
+   "aurc": [
+    -19.9,
+    -20.79,
+    -19.06
+   ],
+   "auc_bad1": [
+    18.98,
+    18.0,
+    20.0
+   ],
+   "auc_bad3": [
+    15.94,
+    14.9,
+    17.09
+   ],
+   "aurc_bad1": [
+    -18.85,
+    -19.86,
+    -17.82
+   ],
+   "auc_wrongcap": [
+    20.16,
+    19.27,
+    21.21
+   ]
+  },
+  "robust - mislabel_training_only": {
+   "auc": [
+    0.02,
+    -0.08,
+    0.12
+   ],
+   "acc@60": [
+    0.07,
+    -0.17,
+    0.27
+   ],
+   "aurc": [
+    -0.03,
+    -0.11,
+    0.06
+   ],
+   "auc_bad1": [
+    0.78,
+    0.63,
+    0.92
+   ],
+   "auc_bad3": [
+    1.3,
+    1.13,
+    1.47
+   ],
+   "aurc_bad1": [
+    -0.61,
+    -0.72,
+    -0.49
+   ],
+   "auc_wrongcap": [
+    0.51,
+    0.39,
+    0.62
+   ]
+  },
+  "robust - removal_training_only": {
+   "auc": [
+    -0.62,
+    -0.85,
+    -0.4
+   ],
+   "acc@60": [
+    -0.82,
+    -1.18,
+    -0.47
+   ],
+   "aurc": [
+    0.44,
+    0.23,
+    0.66
+   ],
+   "auc_bad1": [
+    18.08,
+    17.29,
+    18.74
+   ],
+   "auc_bad3": [
+    22.27,
+    21.48,
+    23.0
+   ],
+   "aurc_bad1": [
+    -20.69,
+    -21.46,
+    -19.82
+   ],
+   "auc_wrongcap": [
+    16.19,
+    15.52,
+    16.92
+   ]
+  },
+  "standard - three_class": {
+   "auc": [
+    2.62,
+    2.36,
+    2.9
+   ],
+   "acc@60": [
+    4.48,
+    3.99,
+    5.04
+   ],
+   "aurc": [
+    -2.15,
+    -2.38,
+    -1.95
+   ],
+   "auc_bad1": [
+    4.72,
+    4.42,
+    5.08
+   ],
+   "auc_bad3": [
+    5.7,
+    5.29,
+    6.08
+   ],
+   "aurc_bad1": [
+    -5.93,
+    -6.28,
+    -5.62
+   ],
+   "auc_wrongcap": [
+    4.16,
+    3.86,
+    4.4
+   ]
+  }
+ }
+}

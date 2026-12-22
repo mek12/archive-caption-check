@@ -1,0 +1,463 @@
+{
+ "split": "test",
+ "photos": 1500,
+ "target_coverage": 0.6,
+ "results": {
+  "clean": {
+   "similarity_to_clean": 1.0,
+   "robust": {
+    "auc": [
+     84.09,
+     0.31
+    ],
+    "aurc": [
+     11.82,
+     0.33
+    ],
+    "decided": [
+     59.66,
+     0.66
+    ],
+    "acc_decided": [
+     86.18,
+     0.35
+    ]
+   },
+   "standard": {
+    "auc": [
+     84.99,
+     0.06
+    ],
+    "aurc": [
+     10.91,
+     0.06
+    ],
+    "decided": [
+     59.21,
+     0.62
+    ],
+    "acc_decided": [
+     87.49,
+     0.42
+    ]
+   },
+   "no_archive": {
+    "auc": [
+     80.25,
+     0.15
+    ],
+    "aurc": [
+     14.79,
+     0.07
+    ],
+    "decided": [
+     60.07,
+     0.41
+    ],
+    "acc_decided": [
+     81.81,
+     0.32
+    ]
+   }
+  },
+  "blur": {
+   "similarity_to_clean": 0.715,
+   "robust": {
+    "auc": [
+     70.49,
+     1.03
+    ],
+    "aurc": [
+     26.19,
+     1.78
+    ],
+    "decided": [
+     51.65,
+     1.38
+    ],
+    "acc_decided": [
+     71.77,
+     1.77
+    ]
+   },
+   "standard": {
+    "auc": [
+     70.73,
+     0.61
+    ],
+    "aurc": [
+     24.91,
+     0.85
+    ],
+    "decided": [
+     47.35,
+     1.8
+    ],
+    "acc_decided": [
+     73.51,
+     1.16
+    ]
+   },
+   "no_archive": {
+    "auc": [
+     66.24,
+     0.65
+    ],
+    "aurc": [
+     30.11,
+     1.22
+    ],
+    "decided": [
+     47.57,
+     2.57
+    ],
+    "acc_decided": [
+     68.16,
+     1.53
+    ]
+   }
+  },
+  "low_quality_jpeg": {
+   "similarity_to_clean": 0.666,
+   "robust": {
+    "auc": [
+     66.8,
+     0.97
+    ],
+    "aurc": [
+     29.95,
+     1.7
+    ],
+    "decided": [
+     49.92,
+     0.68
+    ],
+    "acc_decided": [
+     68.7,
+     1.21
+    ]
+   },
+   "standard": {
+    "auc": [
+     67.09,
+     0.52
+    ],
+    "aurc": [
+     28.87,
+     0.76
+    ],
+    "decided": [
+     44.81,
+     1.41
+    ],
+    "acc_decided": [
+     70.56,
+     0.89
+    ]
+   },
+   "no_archive": {
+    "auc": [
+     61.84,
+     0.71
+    ],
+    "aurc": [
+     34.7,
+     1.44
+    ],
+    "decided": [
+     45.91,
+     3.03
+    ],
+    "acc_decided": [
+     63.38,
+     1.35
+    ]
+   }
+  },
+  "crop": {
+   "similarity_to_clean": 0.9,
+   "robust": {
+    "auc": [
+     80.38,
+     0.35
+    ],
+    "aurc": [
+     14.94,
+     0.37
+    ],
+    "decided": [
+     57.27,
+     0.48
+    ],
+    "acc_decided": [
+     82.62,
+     0.46
+    ]
+   },
+   "standard": {
+    "auc": [
+     81.69,
+     0.23
+    ],
+    "aurc": [
+     13.5,
+     0.21
+    ],
+    "decided": [
+     56.78,
+     0.59
+    ],
+    "acc_decided": [
+     84.47,
+     0.33
+    ]
+   },
+   "no_archive": {
+    "auc": [
+     75.73,
+     0.25
+    ],
+    "aurc": [
+     19.06,
+     0.15
+    ],
+    "decided": [
+     59.27,
+     0.64
+    ],
+    "acc_decided": [
+     76.49,
+     0.32
+    ]
+   }
+  },
+  "news_banner": {
+   "similarity_to_clean": 0.871,
+   "robust": {
+    "auc": [
+     82.5,
+     0.42
+    ],
+    "aurc": [
+     13.04,
+     0.45
+    ],
+    "decided": [
+     57.55,
+     0.8
+    ],
+    "acc_decided": [
+     85.07,
+     0.7
+    ]
+   },
+   "standard": {
+    "auc": [
+     83.53,
+     0.17
+    ],
+    "aurc": [
+     11.93,
+     0.15
+    ],
+    "decided": [
+     55.9,
+     0.9
+    ],
+    "acc_decided": [
+     87.08,
+     0.72
+    ]
+   },
+   "no_archive": {
+    "auc": [
+     77.62,
+     0.22
+    ],
+    "aurc": [
+     17.0,
+     0.21
+    ],
+    "decided": [
+     59.24,
+     0.71
+    ],
+    "acc_decided": [
+     78.6,
+     0.52
+    ]
+   }
+  },
+  "dark": {
+   "similarity_to_clean": 0.911,
+   "robust": {
+    "auc": [
+     81.85,
+     0.47
+    ],
+    "aurc": [
+     13.8,
+     0.53
+    ],
+    "decided": [
+     56.63,
+     1.09
+    ],
+    "acc_decided": [
+     84.25,
+     0.73
+    ]
+   },
+   "standard": {
+    "auc": [
+     82.89,
+     0.3
+    ],
+    "aurc": [
+     12.76,
+     0.28
+    ],
+    "decided": [
+     56.41,
+     0.5
+    ],
+    "acc_decided": [
+     85.39,
+     0.45
+    ]
+   },
+   "no_archive": {
+    "auc": [
+     77.42,
+     0.27
+    ],
+    "aurc": [
+     17.5,
+     0.24
+    ],
+    "decided": [
+     57.6,
+     0.74
+    ],
+    "acc_decided": [
+     78.37,
+     0.63
+    ]
+   }
+  },
+  "mirror": {
+   "similarity_to_clean": 0.983,
+   "robust": {
+    "auc": [
+     84.02,
+     0.29
+    ],
+    "aurc": [
+     11.8,
+     0.32
+    ],
+    "decided": [
+     59.56,
+     0.68
+    ],
+    "acc_decided": [
+     86.25,
+     0.31
+    ]
+   },
+   "standard": {
+    "auc": [
+     84.97,
+     0.05
+    ],
+    "aurc": [
+     10.87,
+     0.07
+    ],
+    "decided": [
+     59.01,
+     0.6
+    ],
+    "acc_decided": [
+     87.47,
+     0.35
+    ]
+   },
+   "no_archive": {
+    "auc": [
+     80.05,
+     0.14
+    ],
+    "aurc": [
+     14.87,
+     0.09
+    ],
+    "decided": [
+     60.09,
+     0.48
+    ],
+    "acc_decided": [
+     81.45,
+     0.23
+    ]
+   }
+  },
+  "blank_photo": {
+   "similarity_to_clean": 0.519,
+   "robust": {
+    "auc": [
+     56.63,
+     1.5
+    ],
+    "aurc": [
+     44.14,
+     1.87
+    ],
+    "decided": [
+     79.73,
+     2.51
+    ],
+    "acc_decided": [
+     53.19,
+     0.99
+    ]
+   },
+   "standard": {
+    "auc": [
+     56.69,
+     1.38
+    ],
+    "aurc": [
+     43.34,
+     1.27
+    ],
+    "decided": [
+     74.79,
+     5.65
+    ],
+    "acc_decided": [
+     53.41,
+     0.68
+    ]
+   },
+   "no_archive": {
+    "auc": [
+     51.94,
+     1.11
+    ],
+    "aurc": [
+     48.26,
+     1.26
+    ],
+    "decided": [
+     79.01,
+     1.31
+    ],
+    "acc_decided": [
+     50.9,
+     0.2
+    ]
+   }
+  }
+ }
+}

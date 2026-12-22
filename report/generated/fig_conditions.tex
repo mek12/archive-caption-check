@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[report axis,width=.92\linewidth,height=6.2cm,ymin=15,ymax=95,xmin=-.2,xmax=3.2,xtick={0,1,2,3},xticklabels={Clean archive,Wrong caption$^\ast$,1 wrong record,3 wrong records},ylabel={AUC (\%)},legend style={at={(0.5,1.04)},anchor=south,legend columns=4}]
+\addplot[cRobust,line width=1.2pt,mark=*,mark size=2.6pt] coordinates {(0,89.06) (1,86.49) (2,85.56) (3,82.4)};\addlegendentry{Robust (proposed)}
+\addplot[cStandard,line width=1.2pt,mark=square*,mark size=2.6pt] coordinates {(0,90.17) (1,69.74) (2,67.19) (3,58.44)};\addlegendentry{Standard}
+\addplot[cNoarch,line width=1.2pt,mark=triangle*,mark size=2.6pt] coordinates {(0,84.21) (1,84.22) (2,84.21) (3,84.21)};\addlegendentry{No archive}
+\addplot[cRule,line width=1.2pt,mark=diamond*,mark size=2.6pt] coordinates {(0,78.21) (1,30.16) (2,30.16) (3,20.18)};\addlegendentry{Archive rule}
+\node[font=\scriptsize,below=2pt] at (axis cs:3,82.4) {82.4};
+\node[font=\scriptsize,below left=2pt] at (axis cs:3,58.44) {58.4};
+\node[font=\scriptsize,above=2pt] at (axis cs:3,20.18) {20.2};
+\end{axis}
+\end{tikzpicture}

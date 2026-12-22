@@ -1,0 +1,30 @@
+{
+ "device": "mps",
+ "cases": 120,
+ "entity_not_detected": 0,
+ "same_verdict": 120,
+ "compared": 120,
+ "confidence_gap_median": 0.0,
+ "confidence_gap_max": 0.055,
+ "load_seconds": 9.9,
+ "latency_ms": {
+  "entities": {
+   "median": 57.0,
+   "p95": 206.45
+  },
+  "photo": {
+   "median": 59.0,
+   "p95": 94.05
+  },
+  "retrieval_and_verdict": {
+   "median": 259.5,
+   "p95": 394.29999999999995
+  },
+  "total": {
+   "median": 389.0,
+   "p95": 745.9
+  }
+ },
+ "peak_rss_gb": 2.09,
+ "mps_driver_gb": 1.33
+}

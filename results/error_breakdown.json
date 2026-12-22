@@ -1,0 +1,86 @@
+{
+ "claims": 3000,
+ "note": "first 1,500 test photos, five-seed robust ensemble, clean archive",
+ "rows": [
+  {
+   "group": "Entity type",
+   "name": "person",
+   "claims": 2272,
+   "accuracy_all": 76.7,
+   "decided": 48.9,
+   "accuracy_decided": 89.5
+  },
+  {
+   "group": "Entity type",
+   "name": "place",
+   "claims": 728,
+   "accuracy_all": 74.2,
+   "decided": 47.4,
+   "accuracy_decided": 84.9
+  },
+  {
+   "group": "Name length",
+   "name": "one word",
+   "claims": 816,
+   "accuracy_all": 72.2,
+   "decided": 52.1,
+   "accuracy_decided": 83.3
+  },
+  {
+   "group": "Name length",
+   "name": "several words",
+   "claims": 2184,
+   "accuracy_all": 77.5,
+   "decided": 47.2,
+   "accuracy_decided": 90.5
+  },
+  {
+   "group": "Archive captions with the name",
+   "name": "0",
+   "claims": 872,
+   "accuracy_all": 67.1,
+   "decided": 0.0,
+   "accuracy_decided": null
+  },
+  {
+   "group": "Archive captions with the name",
+   "name": "1-4",
+   "claims": 562,
+   "accuracy_all": 80.2,
+   "decided": 67.8,
+   "accuracy_decided": 88.5
+  },
+  {
+   "group": "Archive captions with the name",
+   "name": "5-49",
+   "claims": 766,
+   "accuracy_all": 80.7,
+   "decided": 68.3,
+   "accuracy_decided": 88.1
+  },
+  {
+   "group": "Archive captions with the name",
+   "name": "50 or more",
+   "claims": 800,
+   "accuracy_all": 78.5,
+   "decided": 69.0,
+   "accuracy_decided": 88.6
+  },
+  {
+   "group": "Claim",
+   "name": "true name",
+   "claims": 1500,
+   "accuracy_all": 71.9,
+   "decided": 47.0,
+   "accuracy_decided": 84.3
+  },
+  {
+   "group": "Claim",
+   "name": "false name",
+   "claims": 1500,
+   "accuracy_all": 80.2,
+   "decided": 50.1,
+   "accuracy_decided": 92.3
+  }
+ ]
+}

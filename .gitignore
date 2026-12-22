@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+.DS_Store
+.claude/
+*.log
+# DGM4 data, embeddings and files that quote its captions
+data/
+results/cases_test.json
+results/robustness_test/
+results/test_final.npz
+results/val_v*.npz
+results/pilot_*
+results/rerun/
+# unused early pilot
+scripts/pilot/
+# only the models used by the demo are published
+models/*
+!models/v2/
+models/v2/*
+!models/v2/robust_s*.pt
+!models/v2/standard_s*.pt
+report/report.pdf

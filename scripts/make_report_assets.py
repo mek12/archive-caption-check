@@ -1,4 +1,4 @@
-"""Create every result table, figure and quoted number of the report from the saved result files (report/generated/*.tex)."""
+"""Create every result table and figure and most quoted results of the report from the saved result files (report/generated/*.tex)."""
 import json
 from pathlib import Path
 import numpy as np
@@ -51,7 +51,10 @@ for k in COL: s += f"\\addplot[{COL[k]},line width=1.2pt,mark={MK[k]},mark size=
 w("fig_coverage.tex", s + "\\end{axis}\n\\end{tikzpicture}")
 
 # numbers quoted in the text
-g = {b["name"]: b for b in E["rows"]}; tn, fn = g["true name"], g["false name"]; alarm = tn["decided"] / 100 * (1 - tn["accuracy_decided"] / 100); found = fn["decided"] / 100 * fn["accuracy_decided"] / 100; prec = lambda q: 100 * q * found / (q * found + (1 - q) * alarm); rob, std = t["robust"], t["standard"]; big = X["large_archive_53077"]; small = X["mini_archive_52"]; ok = [x for x in big if x["robust"] != "cannot_verify"]; N = {
+# averaged robust model on all test claims; the archive rule has confidence only where a record contains the name
+ens = np.mean([np.where(P[f"robust__{i}__label"] == 1, P[f"robust__{i}__conf"], 1 - P[f"robust__{i}__conf"]) for i in range(5)], 0); flag = (ens > .5) & (ens >= C["threshold"] - 1e-6) & (P["metadata_rule__0__conf"] > 1e-5)
+alarm, found = flag[y == 0].mean(), flag[y == 1].mean(); assert int(flag[y == 0].sum()) == C["wrong_total"] - C["wrong_false_support"]
+prec = lambda q: 100 * q * found / (q * found + (1 - q) * alarm); rob, std = t["robust"], t["standard"]; big = X["large_archive_53077"]; small = X["mini_archive_52"]; ok = [x for x in big if x["robust"] != "cannot_verify"]; N = {
     "TestPhotos": f"{T['photos']:,}", "TestClaims": f"{T['examples']:,}", "ValPhotos": f"{V3['photos']:,}", "BadPhotos": f"{T['photos_with_corruptible_archive']:,}", "WrongcapPhotos": f"{T['photos_with_wrong_caption']:,}", "NamedPct": f1(T["claims_named_in_archive_pct"]),
     "RobAuc": f1(rob["auc"][0]), "StdAuc": f1(std["auc"][0]), "NoaAuc": f1(t["no_archive"]["auc"][0]), "TxtAuc": f1(t["text_only"]["auc"][0]), "RuleAuc": f1(t["metadata_rule"]["auc"][0]), "ZeroAuc": f1(t["zero_shot_siglip"]["auc"][0]),
     "RobBad": f1(rob["auc_bad1"][0]), "StdBad": f1(std["auc_bad1"][0]), "NoaBad": f1(t["no_archive"]["auc_bad1"][0]), "RobCap": f1(rob["auc_wrongcap"][0]), "StdCap": f1(std["auc_wrongcap"][0]), "RobThree": f1(rob["auc_bad3"][0]), "StdThree": f1(std["auc_bad3"][0]), "StdClean": f1(std["auc_clean"][0]), "RobClean": f1(rob["auc_clean"][0]),

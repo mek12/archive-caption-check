@@ -95,7 +95,7 @@ python scripts/make_report_assets.py
 cd report && tectonic report.tex
 ```
 
-The first command recreates every result table, figure and quoted result number from `results/`. It needs no GPU or dataset.
+The first command recreates every result table and figure and most quoted results from `results/`. It needs no GPU or dataset.
 
 | File in `results/` | Content |
 |---|---|

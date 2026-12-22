@@ -18,7 +18,7 @@ Repository: \url{\repo} \quad (tag \texttt{v1.0})
 \end{center}
 
 \begin{abstract}\noindent
-A newsroom archive can show whether a photo fits the name in its caption, but archives contain mislabelled records. I built a small multimodal system that checks each person or place in a caption against the photo and 53,077 archived news photos, and answers \emph{supported}, \emph{conflict} or \emph{cannot verify}. The archive helps: AUC rises from \nNoaAuc{} without it to \nStdAuc{} with it. It also creates a weakness. On the test photos whose archive can be corrupted, one archive record that carries the wrong name lowers the AUC of the same model from \nStdClean{} to \nStdBad{}, below a model with no archive at all (\nNoaBad{} on the same photos). Training on photos whose archive was corrupted in the same way for the true and the false caption raises this to \nRobBad{}, costs \nCostClean{} points on a clean archive, and also works on an error type that was never used in training (\nRobCap{} against \nStdCap{}). The limits are just as clear: three wrong records still make the archive harmful, degraded photos reduce every model, and a first idea, training on missing evidence, did not help.
+A newsroom archive can show whether a photo fits the name in its caption, but archives contain mislabelled records. I built a small multimodal system that checks each person or place in a caption against the photo and 53,077 archived news photos, and answers \emph{supported}, \emph{conflict} or \emph{cannot verify}. The archive helps: AUC rises from \nNoaAuc{} without it to \nStdAuc{} with it. It also creates a weakness. On the test photos whose archive can be corrupted, one archive record that carries the wrong name lowers the AUC of the same model from \nStdClean{} to \nStdBad{}, below a model with no archive at all (\nNoaBad{} on the same photos). Training on photos whose archive was corrupted in the same way for the true and the false caption raises this to \nRobBad{}, costs \nCostClean{} points on a clean archive, and also works on an error type that was never used in training (\nRobCap{} against \nStdCap{}). The limits are just as clear: three wrong records still make the archive harmful, blurred and strongly compressed photos weaken every model, and a first idea, teaching the model to abstain by training on missing evidence, did not work.
 \end{abstract}
 
 \section{Problem, intended use and success criteria}
@@ -59,7 +59,7 @@ Fact-Saboteurs \cite{saboteurs}, RobustRAG \cite{robustrag}, MM-PoisonRAG \cite{
 \textbf{Novelty statement.}
 \begin{enumerate}
 \item \emph{What is unresolved?} Entity-level caption checkers treat their reference records as correct. Work on polluted evidence judges whole captions and repairs the problem at inference time.
-\item \emph{What is developed?} A small verifier that combines a photo, a caption and archive records for each name, and a training method I call \emph{paired archive corruption}: the same corrupted archive is shown with the true and with the false caption. Corruption therefore never reveals the answer, and the model can only succeed by comparing the photo with several records instead of trusting the nearest one.
+\item \emph{What is developed?} A small verifier that combines a photo, a caption and archive records for each name, and a training method I call \emph{paired archive corruption}: the same corrupted archive is shown with the true and with the false caption. Corruption therefore never reveals the answer, and trusting the nearest record no longer pays off; the model is pushed to weigh several records against the photo.
 \item \emph{Why multimodal?} The conflict exists only between a photo and a name. Text alone reaches an AUC of \nTxtAuc{}. A photo without its caption carries no information about the label, because every photo appears once with a true and once with a false name. Wrong records can also be exposed only by looking at both sides of a record.
 \item \emph{Which experiment tests it?} The same network is trained with and without the method and compared on a clean archive, with one and three wrong records, and with a type of error that is absent from training. It is also compared with filtering the records without any training.
 \end{enumerate}
@@ -69,17 +69,17 @@ I do not claim to be the first to study wrong evidence. The claim is limited to 
 \textbf{Source.} I use the unaltered pairs (\texttt{orig}) of DGM4 \cite{dgm4}, which contain photos and captions from BBC, The Guardian, USA Today and The Washington Post. Each unique photo is kept once, giving 77,426 pairs. DGM4's own manipulated samples are not used. Some of its photos are already blurred, dark or noisy, and captions have lost most of their punctuation; I left both unchanged.
 
 \begin{table}[H]\centering\small\caption{Data. Every photo used as a query gives two claims, one true and one false.}
-\begin{tabular}{lrrl}\toprule Split & Photos & Query photos & Use\\\midrule Train & 53,077 & 19,985 & archive; training (85\%) and development (15\%)\\ Validation & 7,473 & \nValPhotos{} & design decisions\\ Test & 16,876 & \nTestPhotos{} & final measurement, scored once\\\bottomrule\end{tabular}\end{table}
+\begin{tabular}{lrrl}\toprule Split & Photos & Query photos & Use\\\midrule Train & 53,077 & 19,985 & archive; training (85\%) and development (15\%)\\ Validation & 7,473 & \nValPhotos{} & design decisions\\ Test & 16,876 & \nTestPhotos{} & final measurement\\\bottomrule\end{tabular}\end{table}
 
 \textbf{Photo.} Each photo is resized to $256\times256$ and encoded by the frozen SigLIP2 base model \cite{siglip2} into 768 numbers. The photo shows who or what is present.
 
-\textbf{Text.} Names of persons and places come from a public named-entity model (\texttt{dslim/bert-base-NER}; score above 0.9, at least four characters). SigLIP2 encodes the caption, the caption with the name replaced by ``someone'' or ``somewhere'', and the name alone. The caption states the claim, and archive captions connect names to photos.
+\textbf{Text.} Names of persons and places come from a public named-entity model (\texttt{dslim/\allowbreak bert-\allowbreak base-\allowbreak NER}; score above 0.9, at least four characters). SigLIP2 encodes the caption, the caption with the name replaced by ``someone'' or ``somewhere'', and the name alone. The caption states the claim, and archive captions connect names to photos.
 
 \textbf{False captions.} One name is replaced by another of the same type taken from the 600 most similar captions in the same split. The replacement has a similar archive frequency and the same length class (one word or several). Names that appear together in three or more archive captions are excluded, since both could fit the photo. This makes the wording a weak clue, although not a useless one.
 
-\textbf{Evidence hygiene.} The query photo, near copies of it (cosine similarity of at least 0.95) and the record that supplied the false name are never used as evidence.
+\textbf{Evidence hygiene.} The query photo and near copies of it (cosine similarity of at least 0.95) are never used as evidence. The record that supplied the false name is never used as evidence for the false caption.
 
-\textbf{Access and licences.} DGM4 is on Hugging Face, where its card lists Apache-2.0; the news photos belong to their publishers. The repository therefore contains no DGM4 photos or caption files, except the few short captions needed by the demo examples. The small public example uses 52 Wikimedia Commons photos with author and licence listed for each file.
+\textbf{Access and licences.} DGM4 is on Hugging Face, where its card lists Apache-2.0; the news photos belong to their publishers. The repository therefore contains no DGM4 photos or caption files, except a few short captions in the demo examples and in this report. The small public example uses 52 Wikimedia Commons photos with author and licence listed for each file.
 
 \textbf{Ethics.} A verdict is a reason to look again, not proof of an error. The system has no face recognition, but people who appear rarely in the archive are checked less often, so coverage is unequal. The archive covers English-language media of one period, and its selection of people is not neutral. The system should not be used to identify private persons.
 
@@ -90,7 +90,7 @@ I do not claim to be the first to study wrong evidence. The claim is limited to 
 \begin{tikzpicture}[font=\footnotesize,box/.style={draw=black!45,rounded corners=2pt,align=center,minimum height=9mm,inner sep=4pt},frozen/.style={box,fill=black!5},learn/.style={box,fill=cRobust!14,draw=cRobust},arr/.style={-{Stealth[length=2mm]},black!60}]
 \node[box](p){Photo};\node[box,below=11mm of p](c){Caption};
 \node[frozen,right=9mm of p](ie){SigLIP2\\image encoder};\node[frozen,right=9mm of c](te){Entity finder +\\SigLIP2 text encoder};
-\node[frozen,right=10mm of ie,yshift=-9mm](ar){Archive search\\8 closest photos +\\8 photos naming\\the entity};
+\node[frozen,right=15.5mm of ie,yshift=-9mm](ar){Archive search\\8 closest photos +\\8 photos naming\\the entity};
 \node[learn,right=10mm of ar](v){Transformer verifier\\2 layers, 4 heads,\\0.97 M parameters};
 \node[box,right=9mm of v](o){supported\\conflict\\cannot verify};
 \draw[arr](p)--(ie);\draw[arr](c)--(te);\draw[arr](ie.east)--(ar);\draw[arr](te.east)--(ar);\draw[arr](ar)--(v);\draw[arr](v)--(o);
@@ -103,7 +103,7 @@ I do not claim to be the first to study wrong evidence. The claim is limited to 
 
 \textbf{Verifier.} The input is a sequence of at most 22 tokens: a summary token, photo, caption, masked caption, name, one token of five direct similarities, and 16 records. A record token is the sum of its projected photo, its projected caption and four features (photo similarity, caption similarity, whether it contains the name, and which group it came from). A two-layer transformer (width 192) produces the probability of a conflict. Confidence is the larger class probability.
 
-\textbf{Paired archive corruption.} For a photo with true name $A$ and false name $B$, the archive photos of $A$ closest to the query are found, and $A$ is rewritten as $B$ in the caption of the closest one. The rewritten caption is encoded again, so the record is consistently wrong in text, not only in a flag. Both captions of the pair then face this same archive. For the false caption, the best-looking evidence now supports the lie. For the true caption, the best evidence is lost. In every batch the archive condition is drawn anew for each example: 30\% receive such an archive, 15\% an archive without any record of $A$ or $B$, and 55\% the original one. One example therefore meets different archives in different epochs. The draw is made separately for the two captions of a pair, but with the same probabilities, so whether the archive is corrupted says nothing about the label.
+\textbf{Paired archive corruption.} For a photo with true name $A$ and false name $B$, the archive photos of $A$ closest to the query are found, and $A$ is rewritten as $B$ in the caption of the closest one. The rewritten caption is encoded again, so the record is consistently wrong in text, not only in a flag. Both captions of the pair then face this same archive. For the false caption, the best-looking evidence now supports the lie. For the true caption, the best evidence is lost. In every batch the archive condition is drawn anew for each example: 30\% are assigned such an archive (it stays unchanged if it has no usable record of $A$), 15\% an archive without any record of $A$ or $B$, and 55\% the original one. One example therefore meets different archives in different epochs. The draw is made separately for the two captions of a pair, but with the same probabilities, so whether the archive is corrupted says nothing about the label.
 
 \textbf{Training data.} Of the 19,985 training query photos, 15\% (2,997 photos, 5,994 claims) form a fixed development part, used for early stopping, decision thresholds and the filter settings of Section~\ref{sec:filter}, but never for updating weights; it is the same for every model and seed. The verifier therefore learns from 16,988 photos, that is 33,976 claims, half of them true. All photos and texts are encoded by SigLIP2 once beforehand, so training reads stored vectors.
 
@@ -111,16 +111,16 @@ I do not claim to be the first to study wrong evidence. The claim is limited to 
 
 \textbf{Training and use.} In training the true name is known, which makes the corruption possible. In use only photo, caption and archive are needed. Nothing tells the model that a record is wrong.
 
-\textbf{Decisions along the way.}
+\pagebreak[4]\textbf{Decisions along the way.}
 \begin{itemize}
 \item \emph{Frozen encoders and a small verifier} keep training under 40 seconds per model and let the demo run on a laptop.
 \item \emph{A simple baseline came first.} A small network with and without archive showed a gain of 2.5 points before the transformer was built.
-\item \emph{The first idea failed.} I expected a third output class and training on missing records to teach the model when to abstain. Table~\ref{tab:first} shows that the missing-record training changed nothing useful and the third class cost accuracy. ``No record contains the name'' is already visible to a rule, so I use that rule. The same run exposed the much larger problem of wrong records, which became the contribution.
+\item \emph{The first idea failed.} I expected a third output class and training on missing records to teach the model when to abstain. Table~\ref{tab:first} shows that, in this design, the missing-record training did not raise AUC and the third class cost accuracy. ``No record contains the name'' is already visible to a rule, so I use that rule. The same run exposed the much larger problem of wrong records, which became the contribution.
 \end{itemize}
-\begin{table}[H]\centering\small\caption{First design on validation data (mean $\pm$ standard deviation over five seeds).}\label{tab:first}\resizebox{\linewidth}{!}{\input{generated/first_design.tex}}\end{table}
+\begin{table}[H]\centering\small\caption{First design on validation data (mean $\pm$ standard deviation over five seeds). The last column is the share of claims still decided when every record of the true and the claimed name is removed.}\label{tab:first}\resizebox{\linewidth}{!}{\input{generated/first_design.tex}}\end{table}
 
 \section{Experimental protocol, baselines and controls}
-\textbf{Splits and tuning.} Models learn from the training split only. Decision thresholds are the confidence that decides 60\% of the development claims. Design choices used the validation split. The test split was scored once, after all models were frozen, and no model or threshold was changed afterwards. The filter comparison (Section~\ref{sec:filter}) was added later. Its settings were chosen on the development part, and it did not change the method.
+\textbf{Splits and tuning.} Models learn from the training split only. Decision thresholds are the confidence that decides 60\% of the development claims. Design choices used the validation split. The main test evaluation was run once, after all models were frozen, and no model or threshold was changed afterwards. The filter comparison (Section~\ref{sec:filter}) was added later on the same test split. Its settings were chosen on the development part, and it did not change the method.
 
 \textbf{Systems.}
 \begin{itemize}
@@ -134,9 +134,9 @@ I do not claim to be the first to study wrong evidence. The claim is limited to 
 \end{itemize}
 A photo-only system is not trained, because it would be at chance by construction (Section~2).
 
-\textbf{Archive conditions.} \emph{Clean}; \emph{1} and \emph{3 wrong records} (rewritten as in training, but three were never seen in training); and \emph{wrong caption}: the closest record of the true person receives a genuine caption of another photo that names the false person. Wrong captions are never used in training and contain no rewritten sentence, so they test whether the model merely learned to spot my edits. Clean and corrupted results are compared on the same \nBadPhotos{} test photos whose archive can be corrupted (\nWrongcapPhotos{} for wrong captions).
+\textbf{Archive conditions.} \emph{Clean}; \emph{1} and \emph{3 wrong records} (rewritten as in training, but three were never seen in training); and \emph{wrong caption}: the closest record of the true name receives a genuine caption of another photo that contains the false name. Wrong captions are never used in training and contain no rewritten sentence, so they test whether the model merely learned to spot my edits. Clean and corrupted results are compared on the same \nBadPhotos{} test photos whose archive can be corrupted (\nWrongcapPhotos{} for wrong captions).
 
-\textbf{Degraded photos.} 1,500 test photos are blurred, cropped, darkened, mirrored, strongly compressed, covered by a news banner or replaced by a grey image. Retrieval is repeated for each version. Thresholds stay those of clean photos.
+\textbf{Degraded photos.} 1,500 test photos are blurred, cropped, darkened, mirrored, reduced to $96\times96$ pixels with strong JPEG compression, covered by a news banner or replaced by a grey image. Retrieval is repeated for each version. Thresholds stay those of clean photos.
 
 \textbf{Metrics.} AUC measures ranking of conflicts. Acc.@60 is accuracy on the 60\% most confident claims, and AURC the area under the risk--coverage curve (lower is better). \emph{Decided} is the share of claims that pass the threshold and have a record with the name. \emph{False support} is the share of false names the system calls supported, the most harmful error. All values are percentages.
 
@@ -145,7 +145,7 @@ A photo-only system is not trained, because it would be at chance by constructio
 \section{Results, resources and failure analysis}
 \subsection{Does the combination of photo, text and archive help?}
 \begin{table}[H]\centering\small\caption{Test results with the clean archive (\nTestClaims{} claims, \nTestPhotos{} photos).}\label{tab:main}\resizebox{\linewidth}{!}{\input{generated/main.tex}}\end{table}
-Table~\ref{tab:main} answers the first questions. Text alone reaches \nTxtAuc{}, adding the photo gives \nNoaAuc{}, and adding the archive gives \nStdAuc{}. The trained systems are far above the zero-shot model and the archive rule. Figure~\ref{fig:cov} shows why abstention is useful: accuracy rises steadily as the system decides fewer, more confident cases.
+Table~\ref{tab:main} answers the first questions. Text alone reaches \nTxtAuc{}, adding the photo gives \nNoaAuc{}, and adding the archive gives \nStdAuc{}. The trained systems that use the photo are far above the zero-shot model and the archive rule. Figure~\ref{fig:cov} shows why abstention is useful: the accuracy of the trained models rises steadily as they decide fewer, more confident cases.
 
 \begin{figure}[H]\centering\input{generated/fig_coverage.tex}\caption{Accuracy when only the most confident claims are decided (test, clean archive, mean of five seeds).}\label{fig:cov}\end{figure}
 
@@ -156,13 +156,13 @@ Table~\ref{tab:main} answers the first questions. Text alone reaches \nTxtAuc{},
 \begin{table}[H]\centering\small\caption{Paired AUC differences with 95\% intervals.}\label{tab:diff}\resizebox{\linewidth}{!}{\input{generated/differences.tex}}\end{table}
 One wrong record is enough to make the standard model worse than having no archive: its AUC falls from \nStdClean{} to \nStdBad{}, while the no-archive model stays at \nNoaBad{}. It calls \nStdFs{}\% of the false names supported, against \nStdFsClean{}\% with a clean archive. The archive rule fails completely, since it trusts the nearest record by design.
 
-The robust model keeps an AUC of \nRobBad{}, a gain of \nGainBad{} points, and its false support is \nRobFs{}\%. The price on the clean archive is \nCostClean{} points. Both criteria from Section~1 are met, on validation and on test. The 1-point limit was set for all test claims, where the loss is \nCostClean{}; on the photos of Table~\ref{tab:cond} it is \nCostSubset{} (\nRobClean{} against \nStdClean{}), slightly above the limit.
+The robust model keeps an AUC of \nRobBad{}, a gain of \nGainBad{} points, and its false support is \nRobFs{}\%. The price on the clean archive is \nCostClean{} points. Measured on all claims, both criteria from Section~1 are met, on validation and on test. I had not specified in advance which photos the second criterion refers to. On the subset of test photos in Table~\ref{tab:cond} the loss is \nCostSubset{} points (\nRobClean{} against \nStdClean{}), slightly above the 1-point limit.
 
 The gain over the standard model should not be read as a large gain from the archive. With one wrong record the robust model is only \nBadOverNoa{} points above the model without an archive (Table~\ref{tab:diff}), against \nArchGain{} points on the clean archive (all test photos). Its value is that it keeps most of the archive's benefit when the archive is clean, while one wrong record no longer turns the archive into a large loss. An editor does not know in advance whether the archive is clean.
 
 With wrong captions, which it never saw in training, the gain is \nGainCap{} points. The model has therefore learned more than the style of my edits.
 
-The method has a limit. With three wrong records the robust model (\nRobThree{}) is still far better than the standard one (\nStdThree{}), but it is \nThreeLoss{} points \emph{below} the model without an archive. When most of the close evidence is wrong, it is better not to use the archive.
+The method has a limit. With three wrong records the robust model (\nRobThree{}) is still far better than the standard one (\nStdThree{}), but it is \nThreeLoss{} points \emph{below} the model without an archive. When the three closest records of the true name are all wrong, it is better not to use the archive.
 
 \subsection{Which part of the training explains the gain?}
 \begin{table}[H]\centering\small\caption{Ablation of the training mix (AUC, test).}\label{tab:abl}\resizebox{\linewidth}{!}{\input{generated/ablation.tex}}\end{table}
@@ -171,12 +171,12 @@ Table~\ref{tab:abl} shows that wrong records cause almost all of the gain. Addin
 
 \subsection{Degraded photos}
 \begin{table}[H]\centering\small\caption{Degraded query photos (1,500 test photos, clean archive). Here \emph{decided} uses the confidence threshold alone and, unlike Table~\ref{tab:main}, does not require a record that contains the name.}\label{tab:deg}\resizebox{\linewidth}{!}{\input{generated/degraded.tex}}\end{table}
-Mirroring, banners, darkness and cropping cost between 0 and 4 points. Blur and strong compression cost 14 to 17 points for the robust model, and accuracy among decided cases drops to about 70\%, so low confidence does not catch all bad photos. The blank photo shows the clearest failure: the model still decides \nBlankDecided{}\% of the claims although it is right only \nBlankAcc{}\% of the time. After the test run I added a check to the demo that answers \emph{cannot verify} for photos without visible content. It is a safeguard and changes no number in this report.
+For the robust model, mirroring, banners, darkness and cropping cost between 0 and 4 AUC points. Blur and strong compression cost 14 to 17 points, and accuracy among decided cases drops to about 70\%, so low confidence does not catch all bad photos. The blank photo shows the clearest failure: the model still decides \nBlankDecided{}\% of the claims although it is right only \nBlankAcc{}\% of the time. After the test run I added a check to the demo that answers \emph{cannot verify} for photos without visible content. It is a safeguard and changes no number in this report.
 
 \subsection{Resources}
-\begin{table}[H]\centering\small\caption{Cost. Demo values are medians over \nCompared{} test cases on an Apple M1 Pro laptop with 16 GB memory.}
+\begin{table}[H]\centering\small\caption{Cost. Demo values were measured with \nCompared{} test cases on an Apple M1 Pro laptop with 16 GB memory.}
 \begin{tabular}{ll}\toprule Item & Value\\\midrule Trained parameters & 967,682 per model; the demo averages five\\ Training time & 14 to 27 s per two-class archive model (one RTX A6000)\\ Training memory & not measured\\ Demo, one check & \nLatMedian{} s median, \nLatHigh{} s at the 95th percentile, including the standard model\\ Demo, start & \nLoadSec{} s\\ Demo, peak memory & \nRss{} GB process memory; \nMps{} GB allocated by the GPU driver\\ External services & none after the encoders have been downloaded\\\bottomrule\end{tabular}\end{table}
-On these \nCompared{} cases the laptop gave the same verdict as the server in \nSameVerdict{}; the largest difference in confidence was \nConfGap{}.
+The laptop gave the same verdict as the server in all \nCompared{} cases; the largest difference in confidence was \nConfGap{}.
 
 \subsection{Failure analysis}
 With the five models averaged, as in the demo, the system decides \nEnsDecided{}\% of the test claims and is right in \nEnsAcc{}\% of them. Of its \nWrongTotal{} wrong decisions, \nWrongConflict{} reject a true name and \nWrongSupport{} accept a false one.
@@ -185,10 +185,10 @@ A review of 60 wrong decisions drawn at random (41 rejected true names, 19 accep
 \begin{itemize}
 \item \textbf{The name is in the caption but not in the photo.} ``The Jam in 1977 \ldots{} admired by David Cameron'' shows a band. The system reports a conflict. Its answer is reasonable, but my label says the name is true. Part of the measured error comes from this definition.
 \item \textbf{Short names.} \emph{Johnson}, \emph{Thomas} or \emph{Reid} match archive records of different people (\emph{Johnson} occurs in 387 archive captions). 19 of the 41 rejected true names are single words, and Table~\ref{tab:err} shows the same gap.
-\item \textbf{Same role, different person.} The system accepts one politician for another in a similar scene, such as Joe Hockey for Bill Shorten beside Tony Abbott, or Taylor Swift for Kylie Minogue on a stage. General image embeddings describe the scene better than the identity.
+\item \textbf{Same role, different person.} The system accepts another person with the same role, such as Joe Hockey for Bill Shorten beside Tony Abbott, or Taylor Swift for Kylie Minogue at a closing ceremony. General image embeddings describe the scene better than the identity.
 \end{itemize}
 
-\textbf{What this means for an editor.} Half of my test captions are false, but in real work most are true. The averaged model wrongly flags \nFalseAlarm{}\% of true names and finds \nFound{}\% of false ones. If 5\% of names were wrong, only about \nPrecFive{}\% of its conflict flags would be justified; at 20\% it would be about \nPrecTwenty{}\%. This is an estimate from the figures above, not a measurement. The tool can order a queue for human checks, but it must not reject captions on its own.
+\textbf{What this means for an editor.} Half of my test captions are false, but in real work most are true. On all test claims, the averaged model wrongly flags \nFalseAlarm{}\% of true names and finds \nFound{}\% of false ones. If 5\% of names were wrong, only about \nPrecFive{}\% of its conflict flags would be justified; at 20\% it would be about \nPrecTwenty{}\%. This is an estimate from these two rates, not a measurement. The tool can order a queue for human checks, but it must not reject captions on its own.
 
 \textbf{Photos from another source.} I tried nine Wikimedia Commons photos, each with its true name and one wrong name chosen beforehand. With the large archive the system decided \nExtDecided{} of \nExtClaims{} claims, \nExtRight{} of them correctly. With the 52-photo public archive it accepted \nMiniWrong{} of the 9 wrong names. Nine photos cannot give a rate, but they show that a very small archive with similar scenes is not enough evidence.
 
@@ -203,15 +203,15 @@ A review of 60 wrong decisions drawn at random (41 rejected true names, 19 accep
 \item An attacker who plants many consistent records would succeed.
 \end{itemize}
 
-\textbf{Conclusions.} For this data, three statements are supported. First, photo, caption and archive together check names better than any smaller combination I tested. Second, a verifier trained only on clean records becomes unreliable after a single wrong one. Third, training with paired archive corruption removes most of this weakness at a cost of \nCostClean{} AUC points, transfers to an unseen kind of error, and works better than the two simple filters I tested. The evidence does not support automatic use, nor use with an archive in which most of the close records are wrong. The most useful next step would be a set of real, documented archive errors.
+\textbf{Conclusions.} For this data, three statements are supported. First, with a clean archive, photo, caption and archive together check names better than any smaller combination I tested. Second, a verifier trained only on clean records becomes unreliable after a single wrong one. Third, training with paired archive corruption removes most of this weakness at a cost of \nCostClean{} AUC points, transfers to an unseen kind of error, and works better than the two simple filters I tested. The evidence does not support automatic use, nor use with an archive in which several of the closest records are wrong. The most useful next step would be a set of real, documented archive errors.
 
 \section*{Reproducibility and demonstration}
-The repository contains the code, configuration, seeds, trained models, saved results, and scripts for every results table, figure and quoted result in this report. \texttt{python scripts/run\_mini.py} runs a small example on openly licensed photos, and \texttt{run\_all.sh} repeats the full evaluation. Encoder versions are fixed by revision in the README. If they disappeared from Hugging Face, the embeddings could not be recomputed exactly.
+The repository contains the code, configuration, seeds, the trained robust and standard models, saved results, and a script that recreates every results table and figure and most quoted results in this report. \texttt{python scripts/run\_mini.py} runs a small example on openly licensed photos, and \texttt{run\_all.sh} repeats the full evaluation. Encoder versions are fixed by revision in the README. If they disappeared from Hugging Face, the embeddings could not be recomputed exactly.
 
 The demo shows six prepared cases: a correct caption, a wrong name, the wrong name with a wrong archive record, a name without records, a blurred photo, and an error the model misses. I chose them by hand because they show each behaviour clearly; the tables above give the real rates. The README explains how to run it, and \texttt{demo/recording.mov} is a recording of the small public example, as a fallback for the live demo.
 
 \section*{Use of AI tools}
-Claude (Anthropic, Claude Opus 5.5 in Claude Code) helped to search the literature, write the code, design and check the experiments, analyse the results and draft this report. It also proposed the main idea after the first design failed. I chose the problem area, the data and the constraints, decided how to continue at each step, and ran all training and evaluation on the server myself. I am responsible for the content. Details are in \texttt{AI\_USE.md}.
+Claude (Anthropic, Claude Opus 5.5 and 5.6 in Claude Code) helped to search the literature, write the code, design and check the experiments, analyse the results and draft this report. It also proposed the project idea, the first design and, after that design failed, the training on wrong archive records. I chose the problem area, the data and the constraints, decided how to continue at each step, and ran all training and the main evaluation on the server myself. I am responsible for the content. Details are in \texttt{AI\_USE.md}.
 
 \begin{thebibliography}{99}\small
 \bibitem{dgm4} R. Shao, T. Wu, Z. Liu. Detecting and Grounding Multi-Modal Media Manipulation. CVPR 2023. arXiv:2304.02556.
@@ -220,7 +220,7 @@ Claude (Anthropic, Claude Opus 5.5 in Claude Code) helped to search the literatu
 \bibitem{yan} Z. Yan, P. Qi, W. Hsu, M. L. Lee. Mitigating GenAI-powered Evidence Pollution for Out-of-Context Misinformation Detection. 2025. arXiv:2501.14728.
 \bibitem{ccn} S. Abdelnabi, R. Hasan, M. Fritz. Open-Domain, Content-based, Multi-modal Fact-checking of Out-of-Context Images via Online Resources. CVPR 2022. arXiv:2112.00061.
 \bibitem{reddot} S.-I. Papadopoulos, C. Koutlis, S. Papadopoulos, P. C. Petrantonakis. RED-DOT: Multimodal Fact-checking via Relevant Evidence Detection. 2023. arXiv:2311.09939.
-\bibitem{newsrecon} J. Tonglet, I. Gurevych, T. Tuytelaars, M.-F. Moens. NewsRECON: News Article Retrieval for Image Contextualization. 2026. arXiv:2601.14121.
+\bibitem{newsrecon} J. Tonglet, I. Gurevych, T. Tuytelaars, M.-F. Moens. NewsRECON: News Article Retrieval for Image Contextualization. Findings of EMNLP 2026. arXiv:2601.14121.
 \bibitem{cove} J. Tonglet, G. Thiem, I. Gurevych. COVE: COntext and VEracity prediction for out-of-context images. NAACL 2025. arXiv:2502.01194.
 \bibitem{saboteurs} S. Abdelnabi, M. Fritz. Fact-Saboteurs: A Taxonomy of Evidence Manipulation Attacks against Fact-Verification Systems. 2022. arXiv:2209.03755.
 \bibitem{robustrag} C. Xiang et al. Certifiably Robust RAG against Retrieval Corruption. 2024. arXiv:2405.15556.

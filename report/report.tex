@@ -53,17 +53,18 @@ Tahmasebi et al.\ \cite{tahmasebi} & Checks persons, locations and events one by
 CCN \cite{ccn}, RED-DOT \cite{reddot} & Check a whole image--caption pair against web evidence; RED-DOT also learns to separate relevant from irrelevant evidence & One verdict for the whole caption; irrelevant evidence is studied, not evidence that carries a wrong name\\\addlinespace
 Yan et al.\ \cite{yan} & Show that evidence polluted by generative AI lowers out-of-context detectors by more than 9 points; re-rank and cross-check evidence at inference time, without training & \textbf{Closest work.} Whole-caption verdict and generated evidence. Here: one verdict per name, real photos with a wrong name, and robustness that is \emph{trained}\\\addlinespace
 NewsRECON \cite{newsrecon}, COVE \cite{cove} & Retrieve or predict the context of a photo (date, place and other items), NewsRECON from a news archive & Do not test a wrong archive record against the names in a caption\\\addlinespace
-Fact-Saboteurs \cite{saboteurs}, RobustRAG \cite{robustrag}, MM-PoisonRAG \cite{mmpoison} & Attack or defend text fact-checking and retrieval-augmented generation when evidence is planted & Text claims or generated answers, not the check of a photo against a name\\\bottomrule
+Fact-Saboteurs \cite{saboteurs}, RobustRAG \cite{robustrag}, MM-PoisonRAG \cite{mmpoison} & Attack or defend text fact-checking and retrieval-augmented generation when evidence is planted & Text claims or generated answers, not the check of a photo against a name\\\addlinespace
+Hong et al.\ \cite{hong}, RetRobust \cite{retrobust}, RAAT \cite{raat} & Train text question-answering models, or a discriminator, on irrelevant or false retrieved passages so that they resist them & \textbf{Closest training idea.} Text only. Here: a photo must be weighed against records whose photo is real and whose name is wrong, and the true and the false caption face the same corrupted archive\\\bottomrule
 \end{tabular}\end{table}
 
 \textbf{Novelty statement.}
 \begin{enumerate}
-\item \emph{What is unresolved?} Entity-level caption checkers treat their reference records as correct. Work on polluted evidence judges whole captions and repairs the problem at inference time.
+\item \emph{What is unresolved?} Entity-level caption checkers treat their reference records as correct. Among the works in Table~\ref{tab:related}, those on polluted image--caption evidence judge whole captions, and the method of \cite{yan} acts at inference time. Training on wrong evidence is known for text question answering \cite{hong,retrobust,raat}, but these works do not check a photo against a name.
 \item \emph{What is developed?} A small verifier that combines a photo, a caption and archive records for each name, and a training method I call \emph{paired archive corruption}: the same corrupted archive is shown with the true and with the false caption. Corruption therefore never reveals the answer, and trusting the nearest record no longer pays off; the model is pushed to weigh several records against the photo.
 \item \emph{Why multimodal?} The conflict exists only between a photo and a name. Text alone reaches an AUC of \nTxtAuc{}. A photo without its caption carries no information about the label, because every photo appears once with a true and once with a false name. Wrong records can also be exposed only by looking at both sides of a record.
-\item \emph{Which experiment tests it?} The same network is trained with and without the method and compared on a clean archive, with one and three wrong records, and with a type of error that is absent from training. It is also compared with filtering the records without any training.
+\item \emph{Which experiment tests it?} The same network is trained with and without the method and compared on a clean archive, with one and three wrong records, and with a type of error that is absent from training. It is also compared with filtering alone.
 \end{enumerate}
-I do not claim to be the first to study wrong evidence. The claim is limited to this setting: name-level checks against an archive with wrongly named photos.
+I do not claim to be the first to study wrong evidence or to train on it. The claim is limited to this setting: name-level checks of a photo against an archive with wrongly named photos, with the corruption paired across the true and the false caption. I did not test the pairing separately against unpaired corruption.
 
 \section{Modalities, data, access and ethics}
 \textbf{Source.} I use the unaltered pairs (\texttt{orig}) of DGM4 \cite{dgm4}, which contain photos and captions from BBC, The Guardian, USA Today and The Washington Post. Each unique photo is kept once, giving 77,426 pairs. DGM4's own manipulated samples are not used. Some of its photos are already blurred, dark or noisy, and captions have lost most of their punctuation; I left both unchanged.
@@ -211,7 +212,7 @@ The repository contains the code, configuration, seeds, the trained robust and s
 The demo shows six prepared cases: a correct caption, a wrong name, the wrong name with a wrong archive record, a name without records, a blurred photo, and an error the model misses. I chose them by hand because they show each behaviour clearly; the tables above give the real rates. The README explains how to run it, and \texttt{demo/recording.mov} is a recording of the small public example, as a fallback for the live demo.
 
 \section*{Use of AI tools}
-Claude (Anthropic, Claude Opus 5.5 and 5.6 in Claude Code) helped to search the literature, write the code, design and check the experiments, analyse the results and draft this report. It also proposed the project idea, the first design and, after that design failed, the training on wrong archive records. I chose the problem area, the data and the constraints, decided how to continue at each step, and ran all training and the main evaluation on the server myself. I am responsible for the content. Details are in \texttt{AI\_USE.md}.
+The starting idea was mine: a multimodal model that checks whether a news text and its photo fit together, with a demo that runs on a laptop. I also chose the data and the constraints. From this idea, the archive-based design, the training method and the code were developed together with Claude (Anthropic, Claude Opus 5.5 and 5.6 in Claude Code), which also helped with the literature search, the analysis and the draft of this report. I made the decisions at each step and ran all training and the main evaluation on the server myself. I am responsible for the content. Details are in \texttt{AI\_USE.md}.
 
 \begin{thebibliography}{99}\small
 \bibitem{dgm4} R. Shao, T. Wu, Z. Liu. Detecting and Grounding Multi-Modal Media Manipulation. CVPR 2023. arXiv:2304.02556.
@@ -225,5 +226,8 @@ Claude (Anthropic, Claude Opus 5.5 and 5.6 in Claude Code) helped to search the 
 \bibitem{saboteurs} S. Abdelnabi, M. Fritz. Fact-Saboteurs: A Taxonomy of Evidence Manipulation Attacks against Fact-Verification Systems. 2022. arXiv:2209.03755.
 \bibitem{robustrag} C. Xiang et al. Certifiably Robust RAG against Retrieval Corruption. 2024. arXiv:2405.15556.
 \bibitem{mmpoison} H. Ha et al. MM-PoisonRAG: Disrupting Multimodal RAG with Local and Global Poisoning Attacks. 2025. arXiv:2502.17832.
+\bibitem{hong} G. Hong, J. Kim, J. Kang, S.-H. Myaeng, J. J. Whang. Why So Gullible? Enhancing the Robustness of Retrieval-Augmented Models against Counterfactual Noise. Findings of NAACL 2024. arXiv:2305.01579.
+\bibitem{retrobust} O. Yoran, T. Wolfson, O. Ram, J. Berant. Making Retrieval-Augmented Language Models Robust to Irrelevant Context. ICLR 2024. arXiv:2310.01558.
+\bibitem{raat} F. Fang, Y. Bai, S. Ni, M. Yang, X. Chen, R. Xu. Enhancing Noise Robustness of Retrieval-Augmented Language Models with Adaptive Adversarial Training. ACL 2024. arXiv:2405.20978.
 \end{thebibliography}
 \end{document}

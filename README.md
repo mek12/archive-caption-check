@@ -40,7 +40,7 @@ python demo/app.py --mini
 
 ## Full demo
 
-`python demo/app.py` uses the 53,077-photo archive. It needs the DGM4 photos in `data/dgm4/origin/` and `rows.jsonl`, `img.npy` and `txt.npy` from the full experiment in `data/dgm4/full/`. After the encoders have been downloaded once, set `HF_HUB_OFFLINE=1` to run without internet.
+`python demo/app.py` uses the 53,077-photo archive. It needs the DGM4 photos in `data/dgm4/origin/` and `rows.jsonl`, `img.npy` and `txt.npy` from the full experiment in `data/dgm4/full/`. `run_all.sh` writes these three files to `data/full/`; to use them there, run `python demo/app.py --data data/full`. After the encoders have been downloaded once, set `HF_HUB_OFFLINE=1` to run without internet.
 
 | Case | What it shows | Evidence in the report |
 |---|---|---|

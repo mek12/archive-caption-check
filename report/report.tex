@@ -24,6 +24,8 @@ A newsroom archive can show whether a photo fits the name in its caption, but ar
 \section{Problem, intended use and success criteria}
 \textbf{User.} A photo or caption editor receives a news photo with a caption and must decide, within seconds, whether the names need a closer look. The editor has the photo, the caption and the organisation's own archive. The true identity of the people in the photo is not available, and neither is a reverse image search that always finds a match.
 
+\textbf{Motivation.} The use of an archive is also motivated by my own work, where I can access a news archive. This project is a proof of concept for a tool that could be used there. Only public data was used here.
+
 \textbf{Task.} For each person or place named in the caption, the system returns one verdict and the archive records behind it:
 \begin{itemize}
 \item \emph{supported}: the photo fits this name;
@@ -112,7 +114,7 @@ I do not claim to be the first to study wrong evidence or to train on it. The cl
 
 \textbf{Training and use.} In training the true name is known, which makes the corruption possible. In use only photo, caption and archive are needed. Nothing tells the model that a record is wrong.
 
-\pagebreak[4]\textbf{Decisions along the way.}
+\textbf{Decisions along the way.}
 \begin{itemize}
 \item \emph{Frozen encoders and a small verifier} keep training under 40 seconds per model and let the demo run on a laptop.
 \item \emph{A simple baseline came first.} A small network with and without archive showed a gain of 2.5 points before the transformer was built.
